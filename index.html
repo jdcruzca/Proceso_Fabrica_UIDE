@@ -484,7 +484,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
       <tr><td>Video</td><td>1 asignatura por día hábil.</td><td>Videos trabajados ÷ 6</td></tr>
     </tbody>
   </table></div>
-  <p>Las metas usan días hábiles con festivos de Colombia. Lo que registres el sábado o el domingo sí suma a la producción de la semana.</p>
+  <p>Las metas usan días hábiles con los festivos del lugar desde donde trabajas: Colombia o, para quienes trabajan desde Canarias, los de Canarias y España. Lo que registres el sábado o el domingo sí suma a la producción de la semana.</p>
 </section>
 
 <section id="diseno" class="view" data-titulo="Diseño" data-paso="4">
@@ -493,7 +493,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <h3>Tips para trabajar con ChatGPT</h3>
   <div class="note"><strong>Carga los documentos con su enlace de Drive.</strong> En vez de descargarlos y volver a subirlos, copia el enlace del archivo en Drive y pégalo en el chat. Es más rápido, no ocupa espacio, gastas menos créditos y la skill comete menos errores, porque lee la versión vigente del documento. Solo necesitas tener conectado el complemento de Google Drive en ChatGPT.</div>
   <div class="note"><strong>Para crear imágenes puedes usar los complementos de Canva o de Magnific</strong> en ChatGPT. Son una recomendación: sin ellos, ChatGPT también genera las imágenes.</div>
-  <p><a href="#tips">Ver los 11 tips del equipo</a>: correcciones, chats, nombres y Mapa Maestro.</p>
+  <p><a href="#tips">Ver todos los tips del equipo</a>: correcciones, chats, nombres, Mapa Maestro y más.</p>
   <div class="stage-tools"><h3>Las <span data-solo="2027">9</span><span data-solo="2026">10</span> etapas</h3><button class="linkbtn" type="button" data-toggle="stagesD">Abrir todas</button></div>
   <div class="stages" id="stagesD"></div>
   <h3>Lo que entregas al terminar</h3>
@@ -683,7 +683,7 @@ const L = {
   insVideo: fil('1nJn4TCMRWhX8O_AScyIOCDCZiZ26toXr'),
   insVideoProfe: fil('1c73KcmDdBCWGi_lTW2dSxH9E7QHHbyE2'),
   // Carpetas
-  carpetaFabrica: fol('1x3QlK5TMeAfwL3OAC4K4z5M9Lx3UCG1q'),
+  carpetaFabrica: fol('1a8oc6yrGhsgkeZl__BYvC2QW_ZcrKuo5'), // plantilla vigente (Carpeta Fábrica › Antiguo 2026 › Fábrica)
   recursosDiseno: fol('1-fX4fbVjnOeFGuyTkt_eIRQ8V8d0fFsn'),
   plantInfografia: fol('1d_LX4r-CbQucVbMQ2bc71SCAgCiPkogI'),
   plantBanner: fol('1se2_fJr5lsnfu2wNWSnr3cNvBQHFwQEh'),
@@ -780,7 +780,8 @@ const ETAPAS_DISENO_2026 = [
 
 /* Metodología 2027: las etapas 1 a 3 son iguales a las de 2026 */
 const ETAPAS_DISENO_2027 = [
-  ETAPAS_DISENO_2026[0], ETAPAS_DISENO_2026[1], ETAPAS_DISENO_2026[2],
+  ETAPAS_DISENO_2026[0], ETAPAS_DISENO_2026[1],
+  {...ETAPAS_DISENO_2026[2], nota:'La plantilla propia de 2027 está en construcción: mientras tanto usa la vigente. Las carpetas de Genially quedan vacías; guarda cada HTML con su ZIP y su TXT por clase y tema, y las imágenes en la carpeta Renders de cada clase.'},
   {t:'HTML interactivo con H 2.0', r:'Un HTML por subtema con 4 interactivos, más sus recursos y prompts de imagen.',
    herr:'Skill «H 2.0 — Canvas» en ChatGPT (Work) + Magnific', ent:'Solo el documento teórico de la clase, cargado como enlace de Drive. Ya no se necesitan Genially ni documentos de links.', res:'Por subtema: el HTML, un ZIP con los recursos de los interactivos (con FUENTES_RECURSOS.txt) y un TXT con 5 prompts de imagen (CXX_TXX_IMAGES.txt).',
    pasos:['Solo la primera vez: instala la skill H 2.0 en tu cuenta y añade la app Magnific desde el directorio de apps de ChatGPT.','Abre una conversación nueva en Work (no en Chat) y elige la skill «H 2.0 — Canvas». No uses «HTML para Canvas»: es la del proceso anterior.','Adjunta el documento teórico como enlace de Drive y pide primero el Mapa Maestro: «Usa @crear-html-canvas-h-2. Adjunto el documento teórico. Léelo completo y prepara primero el Mapa Maestro para revisión; todavía no produzcas los HTML.»','Revisa el Mapa Maestro: por subtema, su código y título original, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Si está bien: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.»','Revisa el HTML: tema, título, introducción con imagen, 4 apartados y un interactivo después de cada uno. Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].»','Cuando esté listo: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.» Descarga el ZIP y el TXT y guárdalos junto con su HTML.','Pega el código del HTML aprobado en la Estructura Canvas de la clase, en la sección de su tema.','Repite hasta completar todos los subtemas del mapa. Nunca pases al siguiente sin aprobar el actual.'],
@@ -912,7 +913,7 @@ const FAQ = [
   ['¿Puedo tener dos timers abiertos?','No. Un timer a la vez: los timers en paralelo cuentan el mismo tiempo dos veces.'],
   ['Mi materia está en 99 % y dice «FALTA CIERRE».','Falta el banner (timer «Creación de banner») o algún punto de la revisión de 6 puntos en la pestaña «Cierre».'],
   ['La materia está completa pero no salió el correo a UIDE.','Revisa que tenga el cierre completo y el enlace del curso registrado. Si las dos cosas están, avisa a coordinación.'],
-  ['¿Qué días cuentan para las metas?','Los días hábiles con festivos de Colombia. Lo que registres el fin de semana sí suma a tu producción.'],
+  ['¿Qué días cuentan para las metas?','Los días hábiles, con los festivos del lugar desde donde trabajas (Colombia, o Canarias y España). Lo que registres el fin de semana sí suma a tu producción.'],
   ['¿Dónde pido vacaciones?','Con el formato de solicitud de vacaciones de la biblioteca, y avisa a coordinación para pausarte en el dashboard.'],
 ];
 
@@ -958,9 +959,12 @@ const PREGUNTAS = [
   {cat:'Tips', g:'chat', q:"¿Tengo que volver a cargar el documento?", a:"No, si sigues en el mismo chat: escribe «el documento que ya te pasé». Volver a cargarlo gasta créditos y puede dejar dos versiones en la conversación.", ir:'tips', kw:"tip tips volver cargar otra vez documento mismo chat"},
   {cat:'Tips', g:'chat', q:"¿Cómo corrijo algo visual?", a:"Con una captura de pantalla: adjúntala y di qué cambiar y dónde (clase, sección o apartado). Es más preciso que describirlo con palabras.", ir:'tips', kw:"tip tips visual captura pantalla imagen diseño corregir"},
   {cat:'Tips', g:'chat', q:"¿Con qué genero las imágenes?", a:"Puedes usar los complementos de Canva o de Magnific en ChatGPT. Son una recomendación: sin ellos, ChatGPT también genera las imágenes.", ir:'tips', kw:"tip tips imagen imagenes generar crear canva magnific complemento"},
+  {cat:'Tips', g:'chat', q:"¿Escribo los prompts a mano?", a:"No. Usa el botón «Copiar» que aparece junto a cada frase y prompt del portal, y pégalo en la skill. Así no se cambia ni se pierde ninguna palabra.", ir:'tips', kw:"tip tips prompt prompts copiar escribir mano"},
   {cat:'Tips', g:'errores', q:"¿Cómo evito errores en los nombres?", a:"Arma la ficha de la materia al empezar: copia en una nota el nombre exacto de la maestría, de la asignatura y de cada clase, tomados del dashboard y de los documentos. Pégala cada vez que una skill pida nombres (banner, infografías). Nunca los escribas a mano.", ir:'tips', kw:"tip tips nombres nombre maestria asignatura ficha errores escribir"},
   {cat:'Tips', g:'errores', q:"¿Qué reviso antes de aprobar el Mapa Maestro?", a:"Cuenta los temas: deben ser los mismos del Documento de Clase y de la Estructura Canvas. Revisa también que cada título sea exacto. Si falta o sobra uno, corrígelo antes de aprobar: el mapa guía todo lo demás.", ir:'tips', kw:"tip tips mapa maestro aprobar contar temas revisar"},
   {cat:'Tips', g:'errores', q:"¿Cómo verifico los nombres de los archivos?", a:"Usa siempre los códigos CXX_TXX y pide a la skill: «Verifica que los nombres de archivo coincidan con los códigos del Mapa Maestro».", ir:'tips', kw:"tip tips archivos nombres codigos verificar convencion"},
+  {cat:'Tips', g:'errores', q:"¿Cuándo subo los archivos a Drive?", a:"Apenas apruebes cada entregable, no al final. Si se daña tu equipo no pierdes nada, el resto del equipo ve el avance y el cierre se revisa más rápido.", ir:'tips', kw:"tip tips subir drive cuando final guardar perder"},
+  {cat:'Tips', g:'errores', q:"¿Cuándo inicio el timer?", a:"Antes de empezar la tarea, y lo pausas cuando paras. Un timer olvidado o encendido en paralelo daña las cifras de todo el equipo; si te pasa, avisa a coordinación.", ir:'cola', kw:"tip tips timer iniciar empezar pausar olvidar"},
   {cat:'Tips', g:'errores', q:"Corregí lo mismo varias veces, ¿qué hago?", a:"Avísale a coordinación con un ejemplo. Cuando un error se repite, se ajustan las instrucciones de la skill para que deje de pasar.", ir:'tips', kw:"tip tips repite repetido error mismo varias veces skill mejorar"},
   {met:'2026', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas, un guion y un Genially por tema, 3 documentos de enlaces, un HTML por tema con sus prompts, 5 imágenes por HTML, 3 infografías y el banner.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
   {met:'2026', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La etapa 2 (Estructuras Canvas) se hace a mano, sin skill.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
@@ -974,7 +978,7 @@ const PREGUNTAS = [
   {met:'2027', cat:'Diseño', q:'¿Se siguen haciendo Geniallys?', a:'En diseño, no. El contenido interactivo ahora va dentro de cada HTML: H 2.0 pone un interactivo después de cada uno de los 4 apartados.', ir:'diseno-4', kw:'genially geniallys interactivo siguen'},
   {met:'2027', cat:'Diseño', q:'¿Qué es el Mapa Maestro de H 2.0?', a:'Es lo primero que entrega H 2.0: por subtema, su código y título, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Lo apruebas antes de que genere los HTML.', ir:'diseno-4', kw:'mapa maestro html aprobar apartados interactivo'},
   {met:'2027', cat:'Diseño', q:'¿Qué frases uso con H 2.0?', a:'Para aprobar el mapa: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.» Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].» Para aprobar una unidad: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.»', ir:'diseno-4', kw:'aprobado continua frases h2 apruebo cambios'},
-  {met:'2027', cat:'Diseño', q:'Magnific no aparece, ¿qué hago?', a:'No detengas el trabajo. Pide que revisen el acceso del espacio de trabajo y usa Pexels; si no hay, Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.', ir:'diseno-4', kw:'magnific no aparece pexels openverse recursos stock'},
+  {met:'2027', cat:'Diseño', q:'Magnific no aparece, ¿qué hago?', a:'No detengas el trabajo. Pide que revisen el acceso del espacio de trabajo y usa Pexels; si no hay, Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.', ir:'diseno-4', kw:'magnific no aparece sale funciona falla pexels openverse recursos stock'},
   {met:'2027', cat:'Diseño', q:'¿Cómo genero las infografías automáticas?', a:'Adjunta los 3 guiones en Word a la skill Infografías y Banners, pega el prompt de producción y revisa cada PDF contra su guion. Si pide las fuentes Barlow, adjúntalas.', ir:'diseno-7', url:['Instructivo de infografías automáticas','insInfoAuto'], kw:'infografia infografias automaticas pdf skill plantilla barlow'},
   {met:'2027', cat:'Diseño', q:'¿Cómo genero el banner?', a:'Con la misma skill: das el nombre exacto de la asignatura y de la maestría y recibes un PNG de 3310 × 1323 px. Está en piloto: si no queda bien, hazlo a mano con las plantillas. Registra el timer «Creación de banner».', ir:'diseno-8', url:['Plantillas de banner','plantBanner'], kw:'banner plantilla png piloto'},
   {cat:'Para empezar', q:'¿Qué cambió en la metodología 2027?', a:'En diseño, los interactivos van dentro del HTML con la skill H 2.0 y ya no hay Genially; las infografías y el banner salen de una skill. El resto del proceso sigue igual.', ir:'cambios', kw:'cambio cambios nueva metodologia 2027 2026 anterior'},
@@ -1026,7 +1030,7 @@ const PASOS = [['ingreso','1','Ingreso'],['calidad-entrada','2','Calidad'],['col
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 /* Texto con frases para copiar: lo que va entre «…» y tiene 20 caracteres o más lleva botón «Copiar» */
-const escP = s => esc(s).replace(/«([^«»]{20,})»/g, (m, t) => `<span class="prompt">«${t}»<button type="button" class="copybtn" data-copy="${t}" aria-label="Copiar esta frase">Copiar</button></span>`);
+const escP = s => esc(s).replace(/«([^«»]{20,})»/g, (m, t) => (t === t.toUpperCase() || /^Qué hemos aprendido/.test(t)) ? m : `<span class="prompt">«${t}»<button type="button" class="copybtn" data-copy="${t}" aria-label="Copiar esta frase">Copiar</button></span>`);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const EXT = '<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';

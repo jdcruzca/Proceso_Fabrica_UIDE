@@ -398,7 +398,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
         <a class="lane v" href="#video"><b>Video</b><small>6 videos en 1 día hábil</small></a>
       </div>
     </div>
-    <a class="st" href="#cierre"><span class="dot"><span>5</span></span><b>Cierre</b><small>Banner y revisión de 6 puntos</small></a>
+    <a class="st" href="#cierre"><span class="dot"><span>5</span></span><b>Cierre</b><small>Cierre Diseño y Cierre Video</small></a>
     <a class="st" href="#canvas"><span class="dot"><span>6</span></span><b>Cargue a Canvas</b><small>Montaje y verificación</small></a>
     <a class="st" href="#entrega"><span class="dot"><span>7</span></span><b>Entrega</b><small>Correo automático a UIDE</small></a>
   </div>
@@ -462,9 +462,8 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <div class="tbl"><table>
     <thead><tr><th>Regla</th><th>Qué hace</th></tr></thead>
     <tbody>
-      <tr><td>Plazo automático</td><td>El plazo cuenta desde que se te asigna la materia, aunque no hayas iniciado un timer.</td></tr>
+      <tr><td>Plazo automático</td><td>El plazo empieza cuando terminas tu materia anterior, aunque prendas el timer después. Si estabas libre, empieza cuando se te asigna. Diseño y video se miden por separado.</td></tr>
       <tr><td>Siguiente reservada</td><td>Antes de que termines, el dashboard te reserva la próxima materia.</td></tr>
-      <tr><td>Sin movimiento</td><td>Si una materia asignada pasa 1 día hábil completo sin trabajo de diseño y hay otra persona libre, pasa a esa persona.</td></tr>
       <tr><td>Vencida</td><td>Pasó el tope de fábrica sin completarse y va primero en la cola.</td></tr>
       <tr><td>Reparto en video</td><td>Las materias se reparten entre los editores por urgencia. Si un editor se pausa, lo no empezado pasa a los demás.</td></tr>
     </tbody>
@@ -476,15 +475,15 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
     <li>Las sesiones de 1 minuto o menos y las de más de 8 horas no se cuentan.</li>
     <li>Si activas un timer por error, avisa a coordinación para que lo elimine.</li>
   </ul>
-  <h3>Metas</h3>
+  <h3>Plazos</h3>
   <div class="tbl"><table>
-    <thead><tr><th>Frente</th><th>Meta por persona</th><th>Cómo se mide</th></tr></thead>
+    <thead><tr><th>Frente</th><th>Plazo por asignatura</th><th>Cuándo termina tu parte</th></tr></thead>
     <tbody>
-      <tr><td>Diseño</td><td>1 asignatura cada 3 días hábiles: 1,67 en una semana de 5 días y 1,33 en una de 4.</td><td>Entregables trabajados en la semana ÷ 12</td></tr>
-      <tr><td>Video</td><td>1 asignatura por día hábil.</td><td>Videos trabajados ÷ 6</td></tr>
+      <tr><td>Diseño</td><td>3 días hábiles</td><td>Entregables completos, banner hecho y los 5 puntos de Cierre Diseño marcados, sin timers abiertos.</td></tr>
+      <tr><td>Video</td><td>1 día hábil</td><td>Los 6 videos completos y los 4 puntos de Cierre Video marcados, sin timers abiertos.</td></tr>
     </tbody>
   </table></div>
-  <p>Las metas usan días hábiles con los festivos del lugar desde donde trabajas: Colombia o, para quienes trabajan desde Canarias, los de Canarias y España. Lo que registres el sábado o el domingo sí suma a la producción de la semana.</p>
+  <p>Los plazos usan días hábiles con los festivos del lugar desde donde trabajas: Colombia o, para quienes trabajan desde Canarias, los de Canarias y España. El rendimiento se mide por materia completa en la página Tiempos del dashboard; las horas trabajadas salen de los timers.</p>
 </section>
 
 <section id="diseno" class="view" data-titulo="Diseño" data-paso="4">
@@ -512,7 +511,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 
 <section id="video" class="view" data-titulo="Video" data-paso="4">
   <h2 tabindex="-1">Frente de video</h2>
-  <p class="lead">Por cada asignatura se producen 6 videos. La meta es 1 asignatura por editor por día hábil.</p>
+  <p class="lead">Por cada asignatura se producen 6 videos. El plazo es 1 día hábil por asignatura.</p>
   <h3>Los 6 videos</h3>
   <div class="tbl"><table>
     <thead><tr><th>Video</th><th>Entrada</th><th>Cómo se hace</th></tr></thead>
@@ -531,17 +530,23 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <h2 tabindex="-1">Cierre de la asignatura</h2>
   <p class="lead">Al llegar al 100 %, la materia no pasa a Completada hasta tener el cierre. Mientras falte, el dashboard muestra 99 % y el aviso «FALTA CIERRE».</p>
   <h3>Banner</h3>
-  <p>Se da por hecho solo con el timer «Creación de banner».</p>
-  <h3>Revisión de 6 puntos</h3>
-  <p>Está en la pestaña «Cierre» de la tarjeta. Cualquier persona del equipo puede marcarla y los 6 puntos son obligatorios.</p>
+  <p>Es parte del cierre de diseño y se da por hecho solo con el timer «Creación de banner».</p>
+  <p>El cierre se hace por frente, en dos pestañas de la tarjeta de la asignatura. Cualquier persona del equipo puede marcar los puntos y todos son obligatorios. La materia pasa a Completada cuando los dos cierres están listos.</p>
+  <h3>Cierre Diseño: banner y 5 puntos</h3>
   <ul class="check">
     <li>Imágenes completas y de esta materia.</li>
-    <li>Título de cada video igual al de la clase, sin logo de Synthesia y con el enlace abierto.</li>
     <li data-solo="2026">Cada Genially corresponde a la materia y a la semana.</li>
     <li data-solo="2027">Los interactivos de cada HTML funcionan y corresponden a la materia y al tema. En el dashboard este punto todavía aparece como «Genially».</li>
     <li>Banner cargado con los nombres vigentes de la maestría y la materia.</li>
     <li>Nombres de infografías y temas sin errores.</li>
     <li>HTML con su estructura completa.</li>
+  </ul>
+  <h3>Cierre Video: 4 puntos</h3>
+  <ul class="check">
+    <li>Video intro: el título de la materia aparece en el guion y en la primera escena.</li>
+    <li>Videos de clase: el título de cada clase aparece en el guion y en la primera escena.</li>
+    <li>Genially de RDA: la información coincide con la matriz de arranque.</li>
+    <li>Códigos embed: todos funcionan (enlace abierto) y ningún video muestra el logo de Synthesia.</li>
   </ul>
 </section>
 
@@ -911,9 +916,9 @@ const FAQ = [
   ['¿Quién me asigna la siguiente materia?','El dashboard, de forma automática y según la fecha de lanzamiento. No se asignan materias a mano.'],
   ['Activé un timer por error. ¿Qué hago?','Detenlo y avisa a coordinación con la materia, la tarea y la hora, para eliminarlo.'],
   ['¿Puedo tener dos timers abiertos?','No. Un timer a la vez: los timers en paralelo cuentan el mismo tiempo dos veces.'],
-  ['Mi materia está en 99 % y dice «FALTA CIERRE».','Falta el banner (timer «Creación de banner») o algún punto de la revisión de 6 puntos en la pestaña «Cierre».'],
+  ['Mi materia está en 99 % y dice «FALTA CIERRE».','Falta el banner (timer «Creación de banner») o algún punto de las pestañas «Cierre Diseño» o «Cierre Video».'],
   ['La materia está completa pero no salió el correo a UIDE.','Revisa que tenga el cierre completo y el enlace del curso registrado. Si las dos cosas están, avisa a coordinación.'],
-  ['¿Qué días cuentan para las metas?','Los días hábiles, con los festivos del lugar desde donde trabajas (Colombia, o Canarias y España). Lo que registres el fin de semana sí suma a tu producción.'],
+  ['¿Qué días cuentan para los plazos?','Los días hábiles, con los festivos del lugar desde donde trabajas (Colombia, o Canarias y España). Lo que trabajes el fin de semana sí queda en tus horas.'],
   ['¿Dónde pido vacaciones?','Con el formato de solicitud de vacaciones de la biblioteca, y avisa a coordinación para pausarte en el dashboard.'],
 ];
 
@@ -931,14 +936,14 @@ const FICHAS = {
 
 /* Resumen en audio de cada página (botón «Escuchar el resumen») */
 const RESUMENES = {
-  'inicio': 'Este portal explica cómo se produce una asignatura en la Fábrica, en siete pasos. Primero, la materia ingresa con su carpeta. Segundo, Calidad la revisa con una pauta de nueve puntos. Tercero, el dashboard la asigna de forma automática según la fecha de lanzamiento. Cuarto, se produce en paralelo: diseño en tres días hábiles y video en un día hábil. Quinto, se hace el cierre, con el banner y la revisión de seis puntos. Sexto, se carga a Canvas y se verifica. Y séptimo, el dashboard envía el correo de entrega a UIDE. Si trabajas en diseño o en video, empieza por tu frente. Si buscas un archivo, ve a la biblioteca.',
+  'inicio': 'Este portal explica cómo se produce una asignatura en la Fábrica, en siete pasos. Primero, la materia ingresa con su carpeta. Segundo, Calidad la revisa con una pauta de nueve puntos. Tercero, el dashboard la asigna de forma automática según la fecha de lanzamiento. Cuarto, se produce en paralelo: diseño en tres días hábiles y video en un día hábil. Quinto, cada frente hace su cierre: Cierre Diseño, con el banner y cinco puntos, y Cierre Video, con cuatro puntos. Sexto, se carga a Canvas y se verifica. Y séptimo, el dashboard envía el correo de entrega a UIDE. Si trabajas en diseño o en video, empieza por tu frente. Si buscas un archivo, ve a la biblioteca.',
   'ingreso': 'Una asignatura entra a la Fábrica cuando Diseño Instruccional entrega su carpeta y se registra en el dashboard. La carpeta trae seis documentos base: un Documento de Clase y un documento de Qué hemos aprendido por cada una de las tres clases, además de los guiones de video. La fecha de lanzamiento ordena toda la cola. Si una materia pasa su tope de fábrica, que es el lanzamiento menos diez días hábiles, queda Vencida y va primero.',
   'calidad-entrada': 'Antes de entrar a la cola, Calidad revisa cada materia nueva con una pauta de nueve puntos. Mientras está en revisión, no se asigna ni admite timers. Si algo falla, vuelve a Diseño Instruccional para corregir y luego pasa a una nueva ronda. Cuando los nueve puntos están bien, la materia entra a la cola. Si pasa un día hábil sin movimiento, el dashboard lo marca.',
-  'cola': 'Nadie asigna materias a mano: el dashboard te da la siguiente según la fecha de lanzamiento, con las vencidas primero, y te reserva la próxima antes de que termines. El plazo empieza a contar desde que se te asigna la materia. Si una materia pasa un día hábil sin trabajo y hay alguien libre, pasa a esa persona. Usa un solo timer a la vez y avisa a coordinación si activas uno por error. La meta en diseño es una asignatura cada tres días hábiles, y en video, una por día.',
+  'cola': 'Nadie asigna materias a mano: el dashboard te da la siguiente según la fecha de lanzamiento, con las vencidas primero, y te reserva la próxima antes de que termines. El plazo empieza cuando terminas tu materia anterior, o cuando se te asigna si estabas libre. Usa un solo timer a la vez y avisa a coordinación si activas uno por error. El plazo en diseño es de tres días hábiles por asignatura, y en video, de un día.',
   'diseno': {'2026': 'El frente de diseño tiene diez etapas en orden. Primero validas los seis documentos base y armas las estructuras de Canvas. Después preparas las carpetas, haces los guiones y los Genially, y reúnes sus enlaces por clase. Luego generas los HTML con la skill HTML para Canvas, aprobando el mapa maestro y revisando cada HTML en Canvas antes de pedir sus prompts de imagen. Después vienen las infografías, las imágenes con la skill Image Batch Generator y el banner. Al final revisas que estén todos los entregables.',
     '2027': 'El frente de diseño tiene nueve etapas. Primero validas los seis documentos base, armas las estructuras de Canvas y preparas las carpetas. Después, con la skill H 2.0, generas un HTML por subtema con cuatro interactivos: apruebas el mapa maestro, revisas cada HTML y, al aprobarlo, recibes un ZIP de recursos y un archivo con cinco prompts de imagen. Luego generas esas cinco imágenes. Después haces los guiones de infografía y, con la skill de infografías, produces los tres PDF y el banner, que está en piloto. Al final revisas que estén todos los entregables.'},
   'video': 'Por cada asignatura se producen seis videos: la introducción, uno por cada clase, el video del profesor y el Genially de recursos de aprendizaje. Para los videos con avatar, pasas el guion por la skill de video en tres pasos: guion limpio, storyboard y prompt. Luego pegas ese prompt en Synthesia, con el modo Maintain, duración Medium, el branding de Maestrías EIG y la entrega Dynamic. El video del profesor lo graba el docente y en edición se le agregan las cortinillas.',
-  'cierre': 'Cuando la producción llega al cien por ciento, falta el cierre para que la materia quede Completada. El cierre tiene dos partes: el banner, que se registra con su timer, y una revisión de seis puntos en la pestaña Cierre, que cualquier persona del equipo puede marcar. Mientras falte, el dashboard muestra noventa y nueve por ciento.',
+  'cierre': 'Cuando la producción llega al cien por ciento, falta el cierre para que la materia quede Completada. Cada frente tiene su pestaña: Cierre Diseño, con el banner, que se registra con su timer, y cinco puntos; y Cierre Video, con cuatro puntos. Cualquier persona del equipo puede marcarlos. Mientras falte, el dashboard muestra noventa y nueve por ciento.',
   'canvas': 'Con la materia cerrada, se monta en Canvas y se verifica con un checklist de ocho puntos: la maquetación de cada clase, la estructura según la matriz, los resultados de aprendizaje, los quizzes, Qué hemos aprendido, las conclusiones, los nombres y que los enlaces y videos abran. Al terminar se anota qué se encontró y si se corrigió.',
   'entrega': 'Cuando la materia queda Completada, el dashboard envía solo el correo de entrega a UIDE, con copia a coordinación. Para que salga, el cierre debe estar completo y el enlace del curso debe estar registrado. Si el correo no salió, revisa esas dos cosas y avisa a coordinación.',
   'recursos': 'La biblioteca reúne los archivos del Drive de la Fábrica, agrupados por frente: diseño, video, lineamientos, y equipo y herramientas. Puedes filtrar por frente o escribir un nombre o una etapa. Cada enlace abre el archivo o la carpeta en Drive.',
@@ -950,7 +955,7 @@ const RESUMENES = {
 const PREGUNTAS = [
   {cat:'Para empezar', q:'¿Cuál es el proceso de una materia?', a:'Son 7 pasos: ingreso, calidad de entrada, cola y asignación, producción (diseño y video en paralelo), cierre, cargue a Canvas y entrega a UIDE.', ir:'inicio', kw:'proceso pasos flujo etapas general'},
   {cat:'Para empezar', q:'¿Quién me asigna la siguiente materia?', a:'El dashboard, de forma automática y según la fecha de lanzamiento, con las vencidas primero. Además te reserva la próxima antes de que termines. Nadie asigna materias a mano.', ir:'cola', kw:'asignar asignacion siguiente cola reserva'},
-  {cat:'Para empezar', q:'¿Cuánto tiempo tengo por materia?', a:'3 días hábiles en diseño y 1 día hábil en video. El plazo empieza a contar desde que se te asigna la materia, aunque no hayas iniciado un timer.', ir:'cola', kw:'tiempo plazo dias meta cuanto'},
+  {cat:'Para empezar', q:'¿Cuánto tiempo tengo por materia?', a:'3 días hábiles en diseño y 1 día hábil en video. El plazo empieza cuando terminas tu materia anterior, aunque prendas el timer después; si estabas libre, cuando se te asigna.', ir:'cola', kw:'tiempo plazo dias meta cuanto empieza'},
   {cat:'Para empezar', q:'¿Cómo abro una skill en ChatGPT?', a:'Usa ChatGPT de escritorio. Abre un chat nuevo en la pestaña Work y, con el botón (+) de la barra de escritura, elige la skill. Trabaja cada clase en un chat distinto.', ir:'diseno-6', url:['Skills de Diseño','skills'], kw:'skill chatgpt abrir work boton usar'},
   {cat:'Tips', g:'chat', q:"¿Cómo cargo los documentos en ChatGPT?", a:"Pega el enlace de Drive del archivo en el chat, en lugar de descargarlo y volver a subirlo. Es más rápido, no ocupa espacio, gasta menos créditos y comete menos errores, porque la skill lee la versión vigente del documento. Solo necesitas activar una vez el complemento de Google Drive en ChatGPT. Si el enlace no abre, pide acceso: no descargues una copia.", ir:'tips', kw:"tip tips cargar cargo carga subir subo adjuntar documento documentos enlace link drive complemento creditos"},
   {cat:'Tips', g:'chat', q:"¿Cuándo abro un chat nuevo?", a:"Usa un chat por clase y nunca mezcles clases. Si el chat ya es muy largo, abre uno nuevo para lo que sigue: en chats largos la skill empieza a mezclar información y cada mensaje gasta más créditos.", ir:'tips', kw:"tip tips chat nuevo largo clase mezclar conversacion"},
@@ -987,10 +992,10 @@ const PREGUNTAS = [
   {cat:'Video', q:'¿Cómo debe grabar el profesor su video?', a:'Con el celular en horizontal a la altura de los ojos, luz natural, lugar silencioso y plano medio. Saluda, dice su nombre, quién es y su experiencia.', ir:'video-4', kw:'profesor docente grabar video grabacion'},
   {cat:'Dashboard y timers', q:'¿Puedo tener dos timers abiertos?', a:'No. Usa un timer a la vez: dos en paralelo cuentan el mismo tiempo dos veces.', ir:'cola', kw:'timer timers dos paralelo'},
   {cat:'Dashboard y timers', q:'Activé un timer por error, ¿qué hago?', a:'Detenlo y avisa a coordinación con la materia, la tarea y la hora, para eliminarlo.', ir:'cola', kw:'timer error equivocado borrar eliminar'},
-  {cat:'Dashboard y timers', q:'¿Qué significa «Sin movimiento»?', a:'Que una materia asignada pasó 1 día hábil completo sin trabajo. Si hay otra persona libre, el dashboard se la pasa a ella.', ir:'cola', kw:'sin movimiento reasigna'},
+  {cat:'Dashboard y timers', q:'¿Me pueden quitar una materia si no prendo el timer?', a:'No. La regla «Sin movimiento», que pasaba la materia a otra persona, se apagó el 5 de noviembre. Igual, el plazo corre aunque no prendas el timer.', ir:'cola', kw:'sin movimiento reasigna quitar pasa otra persona'},
   {cat:'Dashboard y timers', q:'¿Qué es una materia Vencida?', a:'Una materia que pasó su tope de fábrica (lanzamiento menos 10 días hábiles) sin completarse. Va primero en la cola.', ir:'ingreso', kw:'vencida tope fecha'},
-  {cat:'Cierre y entrega', q:'¿Por qué mi materia está en 99 %?', a:'Le falta el cierre: el banner (timer «Creación de banner») o algún punto de la revisión de 6 puntos en la pestaña «Cierre».', ir:'cierre', kw:'99 falta cierre porcentaje'},
-  {cat:'Cierre y entrega', q:'¿Qué revisa el cierre?', a:'Imágenes completas, títulos de video iguales a la clase y sin logo de Synthesia, Genially de la materia y la semana, banner con nombres vigentes, nombres sin errores y HTML completo.', ir:'cierre', kw:'cierre revision seis puntos'},
+  {cat:'Cierre y entrega', q:'¿Por qué mi materia está en 99 %?', a:'Le falta el cierre: el banner (timer «Creación de banner») o algún punto de las pestañas «Cierre Diseño» o «Cierre Video».', ir:'cierre', kw:'99 falta cierre porcentaje'},
+  {cat:'Cierre y entrega', q:'¿Qué revisa el cierre?', a:'Cierre Diseño: el banner (con su timer) y 5 puntos: imágenes completas, Genially de la materia y la semana, banner con nombres vigentes, nombres sin errores y HTML completo. Cierre Video, 4 puntos: título de la materia y de cada clase en el guion y la primera escena, Genially de RDA igual a la matriz y códigos embed que funcionan, sin logo de Synthesia.', ir:'cierre', kw:'cierre revision puntos diseño video'},
   {cat:'Cierre y entrega', q:'¿Por qué no salió el correo a UIDE?', a:'Para que salga, la materia necesita el cierre completo y el enlace del curso registrado. Si las dos cosas están, avisa a coordinación.', ir:'entrega', kw:'correo email uide entrega no salio'},
   {cat:'Cierre y entrega', q:'¿Qué se revisa al cargar a Canvas?', a:'Un checklist de 8 puntos: maquetación por clase, estructura según la matriz, resultados de aprendizaje, quizzes, Qué hemos aprendido, conclusiones, nombres y que enlaces y videos abran.', ir:'canvas', kw:'canvas cargue montar checklist'},
   {met:'2026', cat:'Archivos', q:'¿Dónde están las plantillas de infografía?', a:'En la carpeta de plantillas de infografía, versión de octubre de 2026, para Affinity, Illustrator y Canva.', ir:'recursos', url:['Plantillas de infografía','plantInfografia'], kw:'plantilla infografia affinity'},

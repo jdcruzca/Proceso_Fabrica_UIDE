@@ -86,6 +86,9 @@ main{padding:48px clamp(20px,5vw,64px) 64px}
 .view ul,.view ol{padding-left:1.3em}
 .view li{margin:4px 0}
 .lead{font-size:19px;line-height:1.55;color:var(--muted);margin:12px 0 0}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:12px 0 28px}
+.tip{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:12px 16px}
+.tip h4{margin:0 0 6px;font-size:16px}.tip p{margin:0;font-size:15.5px;color:var(--muted)}
 .note{border-left:3px solid var(--beige);background:var(--surface);padding:12px 16px;border-radius:0 8px 8px 0;margin:20px 0;font-size:16px}
 .note.warn{border-color:var(--warn);background:var(--warn-soft)}
 .pending{display:inline-block;font:700 12.5px/1.4 "Atkinson Hyperlegible",sans-serif;padding:2px 8px;border-radius:99px;background:var(--warn-soft);color:var(--warn);vertical-align:middle;letter-spacing:0}
@@ -143,6 +146,10 @@ details.stage[open] .chev{transform:rotate(90deg)}
 .kv{display:grid;grid-template-columns:110px 1fr;gap:6px 14px;margin:0;font-size:15.5px;line-height:1.45;padding:12px 14px;background:var(--surface-2);border-radius:8px}
 .kv dt{color:var(--muted)} .kv dd{margin:0}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.prompt{background:var(--soft);border-radius:6px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.copybtn{font:700 12.5px/1.2 "Atkinson Hyperlegible",sans-serif;margin-left:6px;padding:2px 9px;border-radius:99px;border:1px solid var(--accent);background:var(--surface);color:var(--accent);cursor:pointer;vertical-align:1px;white-space:nowrap}
+.copybtn:hover{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
+.copybtn.ok{background:var(--fill);color:var(--on-fill);border-color:var(--fill)}
 .links a{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;padding:6px 11px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);background:var(--bg)}
 .links a:hover{border-color:var(--accent)}
 
@@ -227,9 +234,22 @@ details.faq p{margin:8px 0 0;color:var(--ink)}
 .hero .listen{margin-top:20px}
 
 /* Pregúntame */
-.ask-fab{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:25;display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 9px;border-radius:99px;border:2px solid var(--fill);background:var(--surface);color:var(--ink);font:700 16px/1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fabs{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;gap:10px;align-items:center}
+.fabs[hidden]{display:none}
+.ask-fab{display:inline-flex;align-items:center;gap:10px;padding:9px 18px 9px 9px;border-radius:99px;border:2px solid var(--fill);background:var(--surface);color:var(--ink);font:700 16px/1 "Atkinson Hyperlegible",sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .ask-fab:hover{filter:brightness(1.06)}
-.ask-fab[aria-expanded="true"]{display:none}
+.tips-fab{border-color:var(--line)}
+.tips-fab:hover{border-color:var(--accent)}
+.bulb{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#F2C14E;color:#3A2A00;flex-shrink:0}
+.bulb svg{width:17px;height:17px}
+.ask-head .bulb{background:#F2C14E}
+.tips-list{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.tips-list details{border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+.tips-list summary{cursor:pointer;padding:9px 12px;font-weight:700;font-size:15px;list-style:none;display:flex;gap:8px;align-items:flex-start}
+.tips-list summary::-webkit-details-marker{display:none}
+.tips-list summary::before{content:"+";color:var(--accent);font-weight:700;width:12px;flex-shrink:0}
+.tips-list details[open] summary::before{content:"–"}
+.tips-list p{margin:0;padding:0 12px 11px 32px;font-size:15px;line-height:1.5;color:var(--muted)}
 .qmark{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--on-fill);font:700 16px/1 "Bricolage Grotesque",sans-serif;flex-shrink:0}
 .ask-panel{position:fixed;right:22px;bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:26;width:min(420px,calc(100vw - 32px));max-height:min(680px,calc(100vh - 44px));display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden}
 .ask-panel[hidden]{display:none}
@@ -259,7 +279,10 @@ details.faq p{margin:8px 0 0;color:var(--ink)}
 .ask-foot{margin:0;padding:10px 14px 12px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 main{padding-bottom:110px}
 @media (max-width:600px){
-  .ask-fab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));font-size:15px}
+  .fabs{right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));gap:8px}
+  .ask-fab{font-size:15px}
+  .tips-fab{padding:9px}
+  .tips-fab .fab-txt{display:none}
   .ask-panel{right:0;left:0;bottom:0;width:100%;max-height:88vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 
@@ -467,9 +490,10 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 <section id="diseno" class="view" data-titulo="Diseño" data-paso="4">
   <h2 tabindex="-1">Frente de diseño</h2>
   <p class="lead"><span data-solo="2027">Nueve etapas en orden. El contenido interactivo va dentro del HTML y las infografías y el banner salen de una skill.</span><span data-solo="2026">Diez etapas en orden: cada una produce lo que necesita la siguiente. Verifica cada etapa antes de avanzar.</span></p>
-  <h3>Dos tips para trabajar con ChatGPT</h3>
-  <div class="note"><strong>Carga los documentos con su enlace de Drive.</strong> En vez de descargarlos y volver a subirlos, copia el enlace del archivo en Drive y pégalo en el chat. Gastas menos créditos, espacio y tiempo. Solo necesitas tener conectado el complemento de Google Drive en ChatGPT.</div>
+  <h3>Tips para trabajar con ChatGPT</h3>
+  <div class="note"><strong>Carga los documentos con su enlace de Drive.</strong> En vez de descargarlos y volver a subirlos, copia el enlace del archivo en Drive y pégalo en el chat. Es más rápido, no ocupa espacio, gastas menos créditos y la skill comete menos errores, porque lee la versión vigente del documento. Solo necesitas tener conectado el complemento de Google Drive en ChatGPT.</div>
   <div class="note"><strong>Para crear imágenes puedes usar los complementos de Canva o de Magnific</strong> en ChatGPT. Son una recomendación: sin ellos, ChatGPT también genera las imágenes.</div>
+  <p><a href="#tips">Ver los 11 tips del equipo</a>: correcciones, chats, nombres y Mapa Maestro.</p>
   <div class="stage-tools"><h3>Las <span data-solo="2027">9</span><span data-solo="2026">10</span> etapas</h3><button class="linkbtn" type="button" data-toggle="stagesD">Abrir todas</button></div>
   <div class="stages" id="stagesD"></div>
   <h3>Lo que entregas al terminar</h3>
@@ -592,6 +616,15 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <p>Usa el selector de arriba («2026 · anterior»). Todo el portal cambia: etapas, entregables, biblioteca y Pregúntame. Al volver a abrir el portal, siempre aparece la vigente.</p>
 </section>
 
+<section id="tips" class="view" data-titulo="Tips">
+  <h2 tabindex="-1">Tips para trabajar mejor</h2>
+  <p class="lead">Ideas cortas para avanzar más rápido, gastar menos créditos y cometer menos errores. También los tienes siempre a mano en el botón «Tips», abajo a la derecha.</p>
+  <h3>Con ChatGPT y las skills</h3>
+  <div id="tipsChat" class="tips"></div>
+  <h3>Para no cometer errores</h3>
+  <div id="tipsErrores" class="tips"></div>
+</section>
+
 <section id="faq" class="view" data-titulo="Preguntas frecuentes">
   <h2 tabindex="-1">Preguntas frecuentes</h2>
   <div id="faqList" style="margin-top:18px"></div>
@@ -601,7 +634,15 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 </main>
 </div>
 
-<button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel"><span class="qmark" aria-hidden="true">?</span>Pregúntame</button>
+<div class="fabs" id="fabs">
+  <button class="ask-fab tips-fab" id="tipsFab" type="button" aria-expanded="false" aria-controls="tipsPanel" aria-label="Tips"><span class="bulb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span><span class="fab-txt">Tips</span></button>
+  <button class="ask-fab" id="askFab" type="button" aria-expanded="false" aria-controls="askPanel"><span class="qmark" aria-hidden="true">?</span>Pregúntame</button>
+</div>
+<div class="ask-panel" id="tipsPanel" role="dialog" aria-labelledby="tipsTitle" hidden>
+  <div class="ask-head"><span class="bulb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></span><div><h2 id="tipsTitle">Tips</h2><p>Para trabajar más rápido y sin errores</p></div><button class="ask-close" id="tipsClose" type="button" aria-label="Cerrar Tips">×</button></div>
+  <div class="ask-body" id="tipsBody"></div>
+  <p class="ask-foot"><a href="#tips" id="tipsVer">Ver todos los tips en una página</a></p>
+</div>
 <div class="ask-panel" id="askPanel" role="dialog" aria-labelledby="askTitle" hidden>
   <div class="ask-head"><span class="qmark" aria-hidden="true">?</span><div><h2 id="askTitle">Pregúntame</h2><p>Sobre el proceso de la Fábrica</p></div><button class="ask-close" id="askClose" type="button" aria-label="Cerrar Pregúntame">×</button></div>
   <form class="ask-form" id="askForm"><label for="askIn" class="sr">Escribe tu pregunta</label><input id="askIn" type="text" placeholder="Ej.: ¿qué hago si los documentos no coinciden?" autocomplete="off"><button type="submit">Preguntar</button></form>
@@ -627,7 +668,6 @@ const L = {
   synthesia: 'https://www.synthesia.io',
   chatgptApp: 'https://chatgpt.com/es-419/download/',
   // Skills de ChatGPT (documentos Skills Diseño y Skills Video). Los GPT ya no se usan.
-  skillEstructuras: '', // PENDIENTE: pegar aquí el enlace de la skill de Estructuras Canvas
   skillHTML: 'https://chatgpt.com/skills?skill_id=6aedd8c0c39c8191a1311c176bc75497',
   skillGuionInfo: 'https://chatgpt.com/skills?skill_id=6aec8673d42c81918348d4ba60a27e69',
   skillGuionGenially: 'https://chatgpt.com/skills?skill_id=6abe8c79e4088191bd9262fb898e82a2',
@@ -688,11 +728,12 @@ const ETAPAS_DISENO_2026 = [
    check:['Los temas coinciden en ambos documentos de cada clase.','No hay información faltante.'],
    nota:'Este es el primer filtro de calidad: un error en los documentos fuente se arrastra a todos los recursos.',
    links:[['Dashboard',L.dashboard],['Documento de incidencias',L.incidencias]]},
-  {t:'Estructuras Canvas', r:'Una estructura por clase a partir de los 6 documentos.',
-   herr:'Skill de Estructuras Canvas', ent:'Los 6 documentos validados, cargados a la vez.', res:'Estructura_Canvas_C1, C2 y C3 (.docx).',
-   pasos:['Carga los 6 documentos al mismo tiempo, pegando sus enlaces de Drive.','Deja que la skill separe la información por clase.','Descarga las 3 estructuras.'],
-   check:['Hay una estructura por clase.','Cada una tiene solo la información de su clase.','Las preguntas de “Qué hemos aprendido” están bien ubicadas.','La información es fiel a los documentos fuente.'],
-   pendiente:true, pendienteTxt:'Enlace de la skill por confirmar', links:L.skillEstructuras?[['Skill de Estructuras Canvas',L.skillEstructuras]]:[]},
+  {t:'Estructuras Canvas', r:'Una estructura por clase, armada a mano copiando y pegando los textos de los 6 documentos.',
+   herr:'Word: copiar y pegar (no se usa skill)', ent:'Los 6 documentos validados y la plantilla Estructura Canvas de cada clase (carpeta Fábrica › Clase X › Creación Canvas).', res:'Estructura Canvas C1, C2 y C3 (.docx), con el contenido de cada clase en su lugar.',
+   pasos:['Abre la plantilla Estructura Canvas de la Clase 1, en la carpeta Fábrica de la materia (Clase 1 › Creación Canvas).','Copia los textos del Documento de Clase 1 y pégalos en cada sección de la plantilla: título de la clase, temas, introducción, palabras clave, resultados de aprendizaje, reto y conclusiones.','Copia las preguntas y respuestas del “Qué hemos aprendido” de la Clase 1 y pégalas en la sección «Qué hemos aprendido - tema N» de cada tema.','Ajusta las secciones al número de temas de la clase: borra las que sobren o duplica las que falten.','Repite con las Clases 2 y 3.'],
+   check:['Hay una estructura por clase.','Cada una tiene solo la información de su clase.','Las preguntas de “Qué hemos aprendido” están bien ubicadas.','La información es fiel a los documentos fuente.','No queda texto de ejemplo (lorem ipsum) de la plantilla.'],
+   nota:'Esta etapa se hace a mano, sin skill. Más adelante, debajo de cada «TEMA N», se pegan los códigos de los HTML aprobados: con este documento UIDE monta el curso en Canvas.',
+   links:[['Plantilla carpeta Fábrica',L.carpetaFabrica]]},
   {t:'Carpetas y espacio de trabajo', r:'Prepara la carpeta Fábrica en Drive y tu carpeta Asignatura local.',
    herr:'Drive + tu computador', ent:'Plantilla de la carpeta Fábrica.', res:'Carpeta Fábrica (en Drive, dentro de la carpeta del curso) y carpeta Asignatura (en tu computador).',
    pasos:['Descarga la plantilla de la carpeta Fábrica y guárdala en un lugar fácil de encontrar.','Súbela a Drive dentro de la carpeta de la asignatura, junto a los documentos base.','Crea tu carpeta Asignatura local para todo lo que editas mientras trabajas.'],
@@ -700,7 +741,7 @@ const ETAPAS_DISENO_2026 = [
    links:[['Plantilla carpeta Fábrica',L.carpetaFabrica]]},
   {t:'Guiones y Genially', r:'Un guion y un Genially por cada tema.',
    herr:'Skill Guiones Geniallys + Genially', ent:'El Documento de Clase, una clase a la vez.', res:'Un Genially por tema (normalmente 3 a 5 por clase).',
-   pasos:['Pega el enlace de Drive del Documento de Clase 1, pide que valide los temas y genera un guion por tema. Repite con las Clases 2 y 3.','En Genially, dentro de «Fábrica de contenidos», crea la carpeta de la asignatura con Clase 1, 2 y 3.','Duplica las plantillas en la carpeta de cada clase.','Para cada guion: incorpora textos e imágenes, revisa navegación e interactividad y confirma que sea fiel al guion.'],
+   pasos:['Pega el enlace de Drive del Documento de Clase 1, pide que valide los temas y genera un guion por tema. Repite con las Clases 2 y 3.','En Genially, dentro de «Fábrica de contenidos», crea la carpeta de la asignatura con Clase 1, 2 y 3.','Duplica las plantillas en la carpeta de cada clase y nombra cada Genially así: C1_T2 - Título exacto de la asignatura (clase, tema y nombre de la materia).','Para cada guion: incorpora textos e imágenes, revisa navegación e interactividad y confirma que sea fiel al guion.'],
    check:['Cada Genially está completo y revisado.','Está en la carpeta de su clase.','Está listo para publicar.'],
    links:[['Skill Guiones Geniallys',L.skillGuionGenially],['Descargar ChatGPT (escritorio)',L.chatgptApp],['Carpeta del equipo en Genially',L.genially],['Instructivo: Geniallys',L.insGenially],['Tutorial en video: HTML y Geniallys',L.tutHtmlGenially]]},
   {t:'Enlaces embebidos', r:'Reúne en un documento por clase los enlaces de los Genially publicados.',
@@ -711,7 +752,7 @@ const ETAPAS_DISENO_2026 = [
    links:[['Instructivo: HTML (sección 2)',L.insHTML]]},
   {t:'HTML', r:'Un HTML por tema, aprobado en Canvas, con los prompts de sus imágenes.',
    herr:'Skill HTML para Canvas (ChatGPT, pestaña Work)', ent:'Una clase a la vez: el Documento de Clase y su documento de links de Genially.', res:'Un HTML por tema, con placeholders de imagen, y los prompts para generar esas imágenes.',
-   pasos:['En ChatGPT, abre un chat nuevo en la pestaña Work. Con el botón (+) de la barra de escritura, elige la skill HTML para Canvas.','Pega los enlaces de Drive del Documento de Clase 1 y del documento de links de la Clase 1.','Revisa el mapa maestro: los temas, los 4 apartados internos de cada HTML, el Genially de cada uno y los recursos adicionales encontrados (tablas, imágenes, códigos, figuras o anexos). Apruébalo solo si todo está bien: es la guía de todo el proceso.','La skill genera los HTML uno a uno, con espacios reservados para las imágenes (placeholders).','Carga cada HTML en Canvas y revisa: título exacto al del documento, Genially correcto y con el mismo título, y recursos adicionales bien ubicados y fieles al documento. Si algo falla, pide la corrección en el mismo chat.','Escribe «Aprobado» para que la skill entregue el documento de prompts de imagen de ese HTML. Descárgalo y súbelo a Drive, en la carpeta de imágenes de la clase.','Escribe «continúa» para pasar al siguiente HTML. Repite hasta terminar la clase.','Haz la Clase 2 y la Clase 3 en chats distintos.'],
+   pasos:['En ChatGPT, abre un chat nuevo en la pestaña Work. Con el botón (+) de la barra de escritura, elige la skill HTML para Canvas.','Pega los enlaces de Drive del Documento de Clase 1 y del documento de links de la Clase 1.','Revisa el mapa maestro: los temas, los 4 apartados internos de cada HTML, el Genially de cada uno y los recursos adicionales encontrados (tablas, imágenes, códigos, figuras o anexos). Apruébalo solo si todo está bien: es la guía de todo el proceso.','La skill genera los HTML uno a uno, con espacios reservados para las imágenes (placeholders).','Carga cada HTML en Canvas y revisa: título exacto al del documento, Genially correcto y con el mismo título, y recursos adicionales bien ubicados y fieles al documento. Si algo falla, pide la corrección en el mismo chat.','Escribe «Aprobado» para que la skill entregue el documento de prompts de imagen de ese HTML. Descárgalo y súbelo a Drive, en la carpeta de imágenes de la clase.','Pega el código del HTML aprobado en la Estructura Canvas de la clase, debajo de su «TEMA N».','Escribe «continúa» para pasar al siguiente HTML. Repite hasta terminar la clase.','Haz la Clase 2 y la Clase 3 en chats distintos.'],
    check:['Cada clase tiene un HTML por tema.','Cada HTML tiene el Genially correcto de su tema.','Cada placeholder tiene su prompt de imagen.','Los prompts están guardados en la carpeta de imágenes de cada clase.'],
    nota:'No mezcles clases en la misma conversación: así ningún HTML toma información de otra clase.',
    links:[['Skill HTML para Canvas',L.skillHTML],['Canvas EIG',L.canvasEIG],['Instructivo: HTML',L.insHTML]]},
@@ -742,7 +783,7 @@ const ETAPAS_DISENO_2027 = [
   ETAPAS_DISENO_2026[0], ETAPAS_DISENO_2026[1], ETAPAS_DISENO_2026[2],
   {t:'HTML interactivo con H 2.0', r:'Un HTML por subtema con 4 interactivos, más sus recursos y prompts de imagen.',
    herr:'Skill «H 2.0 — Canvas» en ChatGPT (Work) + Magnific', ent:'Solo el documento teórico de la clase, cargado como enlace de Drive. Ya no se necesitan Genially ni documentos de links.', res:'Por subtema: el HTML, un ZIP con los recursos de los interactivos (con FUENTES_RECURSOS.txt) y un TXT con 5 prompts de imagen (CXX_TXX_IMAGES.txt).',
-   pasos:['Solo la primera vez: instala la skill H 2.0 en tu cuenta y añade la app Magnific desde el directorio de apps de ChatGPT.','Abre una conversación nueva en Work (no en Chat) y elige la skill «H 2.0 — Canvas». No uses «HTML para Canvas»: es la del proceso anterior.','Adjunta el documento teórico como enlace de Drive y pide primero el Mapa Maestro: «Usa @crear-html-canvas-h-2. Adjunto el documento teórico. Léelo completo y prepara primero el Mapa Maestro para revisión; todavía no produzcas los HTML.»','Revisa el Mapa Maestro: por subtema, su código y título original, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Si está bien: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.»','Revisa el HTML: tema, título, introducción con imagen, 4 apartados y un interactivo después de cada uno. Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].»','Cuando esté listo: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.» Descarga el ZIP y el TXT y guárdalos junto con su HTML.','Repite hasta completar todos los subtemas del mapa. Nunca pases al siguiente sin aprobar el actual.'],
+   pasos:['Solo la primera vez: instala la skill H 2.0 en tu cuenta y añade la app Magnific desde el directorio de apps de ChatGPT.','Abre una conversación nueva en Work (no en Chat) y elige la skill «H 2.0 — Canvas». No uses «HTML para Canvas»: es la del proceso anterior.','Adjunta el documento teórico como enlace de Drive y pide primero el Mapa Maestro: «Usa @crear-html-canvas-h-2. Adjunto el documento teórico. Léelo completo y prepara primero el Mapa Maestro para revisión; todavía no produzcas los HTML.»','Revisa el Mapa Maestro: por subtema, su código y título original, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Si está bien: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.»','Revisa el HTML: tema, título, introducción con imagen, 4 apartados y un interactivo después de cada uno. Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].»','Cuando esté listo: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.» Descarga el ZIP y el TXT y guárdalos junto con su HTML.','Pega el código del HTML aprobado en la Estructura Canvas de la clase, en la sección de su tema.','Repite hasta completar todos los subtemas del mapa. Nunca pases al siguiente sin aprobar el actual.'],
    check:['Hay un HTML por subtema, con 4 apartados y un interactivo después de cada uno.','Los recursos del autor (figuras, tablas, fórmulas, código, anexos) están en su lugar.','Los interactivos funcionan, son formativos y no califican ni guardan respuestas.','Cada HTML tiene su ZIP de recursos, con FUENTES_RECURSOS.txt, y su TXT de 5 prompts.'],
    nota:'Si Magnific no aparece, no detengas el trabajo: pide revisar el acceso y usa Pexels; después Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.',
    links:[['Skill H 2.0 — Canvas',L.skillH2],['Directorio de apps (Magnific)',L.appsChatGPT],['Instructivo: H 2.0',L.insH2],['Canvas EIG',L.canvasEIG],['Licencia de Pexels',L.pexels],['Openverse',L.openverse]]},
@@ -910,23 +951,32 @@ const PREGUNTAS = [
   {cat:'Para empezar', q:'¿Quién me asigna la siguiente materia?', a:'El dashboard, de forma automática y según la fecha de lanzamiento, con las vencidas primero. Además te reserva la próxima antes de que termines. Nadie asigna materias a mano.', ir:'cola', kw:'asignar asignacion siguiente cola reserva'},
   {cat:'Para empezar', q:'¿Cuánto tiempo tengo por materia?', a:'3 días hábiles en diseño y 1 día hábil en video. El plazo empieza a contar desde que se te asigna la materia, aunque no hayas iniciado un timer.', ir:'cola', kw:'tiempo plazo dias meta cuanto'},
   {cat:'Para empezar', q:'¿Cómo abro una skill en ChatGPT?', a:'Usa ChatGPT de escritorio. Abre un chat nuevo en la pestaña Work y, con el botón (+) de la barra de escritura, elige la skill. Trabaja cada clase en un chat distinto.', ir:'diseno-6', url:['Skills de Diseño','skills'], kw:'skill chatgpt abrir work boton usar'},
+  {cat:'Tips', g:'chat', q:"¿Cómo cargo los documentos en ChatGPT?", a:"Pega el enlace de Drive del archivo en el chat, en lugar de descargarlo y volver a subirlo. Es más rápido, no ocupa espacio, gasta menos créditos y comete menos errores, porque la skill lee la versión vigente del documento. Solo necesitas activar una vez el complemento de Google Drive en ChatGPT. Si el enlace no abre, pide acceso: no descargues una copia.", ir:'tips', kw:"tip tips cargar cargo carga subir subo adjuntar documento documentos enlace link drive complemento creditos"},
+  {cat:'Tips', g:'chat', q:"¿Cuándo abro un chat nuevo?", a:"Usa un chat por clase y nunca mezcles clases. Si el chat ya es muy largo, abre uno nuevo para lo que sigue: en chats largos la skill empieza a mezclar información y cada mensaje gasta más créditos.", ir:'tips', kw:"tip tips chat nuevo largo clase mezclar conversacion"},
+  {cat:'Tips', g:'chat', q:"¿Cómo pido correcciones a una skill?", a:"Todas juntas, en un solo mensaje y con el código: «En C1_T2: 1) … 2) … 3) …». Agrega «Cambia solo esto; no regeneres el resto». Cada mensaje vuelve a procesar todo el chat: menos mensajes son menos créditos y menos riesgo de dañar lo que ya estaba bien.", ir:'tips', kw:"tip tips corregir correccion correcciones cambios ajustes pedir regenerar"},
+  {cat:'Tips', g:'chat', q:"Se cortó la respuesta, ¿empiezo de cero?", a:"No. Escribe «Continúa desde el subtema C02_T03» (o el que corresponda). Abrir otro chat obliga a leer todo el documento otra vez.", ir:'tips', kw:"tip tips corto corta cortada error se detuvo continuar empezar cero"},
+  {cat:'Tips', g:'chat', q:"¿Tengo que volver a cargar el documento?", a:"No, si sigues en el mismo chat: escribe «el documento que ya te pasé». Volver a cargarlo gasta créditos y puede dejar dos versiones en la conversación.", ir:'tips', kw:"tip tips volver cargar otra vez documento mismo chat"},
+  {cat:'Tips', g:'chat', q:"¿Cómo corrijo algo visual?", a:"Con una captura de pantalla: adjúntala y di qué cambiar y dónde (clase, sección o apartado). Es más preciso que describirlo con palabras.", ir:'tips', kw:"tip tips visual captura pantalla imagen diseño corregir"},
+  {cat:'Tips', g:'chat', q:"¿Con qué genero las imágenes?", a:"Puedes usar los complementos de Canva o de Magnific en ChatGPT. Son una recomendación: sin ellos, ChatGPT también genera las imágenes.", ir:'tips', kw:"tip tips imagen imagenes generar crear canva magnific complemento"},
+  {cat:'Tips', g:'errores', q:"¿Cómo evito errores en los nombres?", a:"Arma la ficha de la materia al empezar: copia en una nota el nombre exacto de la maestría, de la asignatura y de cada clase, tomados del dashboard y de los documentos. Pégala cada vez que una skill pida nombres (banner, infografías). Nunca los escribas a mano.", ir:'tips', kw:"tip tips nombres nombre maestria asignatura ficha errores escribir"},
+  {cat:'Tips', g:'errores', q:"¿Qué reviso antes de aprobar el Mapa Maestro?", a:"Cuenta los temas: deben ser los mismos del Documento de Clase y de la Estructura Canvas. Revisa también que cada título sea exacto. Si falta o sobra uno, corrígelo antes de aprobar: el mapa guía todo lo demás.", ir:'tips', kw:"tip tips mapa maestro aprobar contar temas revisar"},
+  {cat:'Tips', g:'errores', q:"¿Cómo verifico los nombres de los archivos?", a:"Usa siempre los códigos CXX_TXX y pide a la skill: «Verifica que los nombres de archivo coincidan con los códigos del Mapa Maestro».", ir:'tips', kw:"tip tips archivos nombres codigos verificar convencion"},
+  {cat:'Tips', g:'errores', q:"Corregí lo mismo varias veces, ¿qué hago?", a:"Avísale a coordinación con un ejemplo. Cuando un error se repite, se ajustan las instrucciones de la skill para que deje de pasar.", ir:'tips', kw:"tip tips repite repetido error mismo varias veces skill mejorar"},
   {met:'2026', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas, un guion y un Genially por tema, 3 documentos de enlaces, un HTML por tema con sus prompts, 5 imágenes por HTML, 3 infografías y el banner.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
-  {met:'2026', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La skill de Estructuras Canvas (etapa 2) está por confirmar.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
+  {met:'2026', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La etapa 2 (Estructuras Canvas) se hace a mano, sin skill.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
   {met:'2026', cat:'Diseño', q:'¿Cómo armo los documentos de links de Genially?', a:'Publica cada Genially, copia su enlace o código de inserción (iframe) y pégalo en el documento de links de su clase, indicando el tema. Guarda los 3 documentos en la carpeta de Geniallys en Drive y descárgalos a tu carpeta Asignatura.', ir:'diseno-5', kw:'links enlaces genially iframe insercion publicar documento'},
   {met:'2026', cat:'Diseño', q:'¿Qué es el mapa maestro del HTML?', a:'Es lo primero que entrega la skill HTML para Canvas: los temas, los 4 apartados de cada HTML, el Genially de cada uno y los recursos adicionales (tablas, figuras, códigos, anexos). Debes aprobarlo antes de que genere los HTML, porque guía todo el proceso.', ir:'diseno-6', kw:'mapa maestro html aprobar apartados'},
   {met:'2026', cat:'Diseño', q:'¿Cuándo escribo «Aprobado» y «continúa»?', a:'«Aprobado», después de revisar el HTML en Canvas: la skill entrega sus prompts de imagen. «continúa», cuando ya descargaste su documento de prompts y lo subiste a Drive: la skill pasa al siguiente HTML.', ir:'diseno-6', kw:'aprobado continua prompts html canvas'},
   {met:'2026', cat:'Diseño', q:'¿Dónde guardo las imágenes generadas?', a:'En la carpeta Renders, dentro de la carpeta de imágenes de cada clase. Cada conjunto va en su propia carpeta, con el nombre de su tema.', ir:'diseno-8', kw:'imagenes guardar renders carpeta zip'},
   {cat:'Diseño', q:'¿Qué hago si los documentos no coinciden?', a:'No empieces esa parte. Regístralo en el documento de incidencias (asignatura, clase, documento y qué pasa) y espera la corrección de Diseño Instruccional.', ir:'diseno-1', url:['Documento de incidencias','incidencias'], kw:'documentos no coinciden falta incidencia error'},
   {met:'2027', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas; por cada subtema, un HTML con 4 interactivos, su ZIP de recursos y su TXT de prompts; 5 imágenes por HTML; 3 guiones de infografía, 3 infografías en PDF y el banner en PNG.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
-  {met:'2027', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: H 2.0 — Canvas. Etapa 6: Guiones Infografías. Etapas 7 y 8: Infografías y Banners EIG/UIDE. Etapa 5: Image Batch Generator. La skill de Estructuras Canvas (etapa 2) está por confirmar.', ir:'diseno', url:['Skills de Diseño 2027','skills2027'], kw:'skill skills herramienta etapa cual'},
+  {met:'2027', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: H 2.0 — Canvas. Etapa 6: Guiones Infografías. Etapas 7 y 8: Infografías y Banners EIG/UIDE. Etapa 5: Image Batch Generator. La etapa 2 (Estructuras Canvas) se hace a mano, sin skill.', ir:'diseno', url:['Skills de Diseño 2027','skills2027'], kw:'skill skills herramienta etapa cual'},
   {met:'2027', cat:'Diseño', q:'¿Se siguen haciendo Geniallys?', a:'En diseño, no. El contenido interactivo ahora va dentro de cada HTML: H 2.0 pone un interactivo después de cada uno de los 4 apartados.', ir:'diseno-4', kw:'genially geniallys interactivo siguen'},
   {met:'2027', cat:'Diseño', q:'¿Qué es el Mapa Maestro de H 2.0?', a:'Es lo primero que entrega H 2.0: por subtema, su código y título, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Lo apruebas antes de que genere los HTML.', ir:'diseno-4', kw:'mapa maestro html aprobar apartados interactivo'},
   {met:'2027', cat:'Diseño', q:'¿Qué frases uso con H 2.0?', a:'Para aprobar el mapa: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.» Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].» Para aprobar una unidad: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.»', ir:'diseno-4', kw:'aprobado continua frases h2 apruebo cambios'},
   {met:'2027', cat:'Diseño', q:'Magnific no aparece, ¿qué hago?', a:'No detengas el trabajo. Pide que revisen el acceso del espacio de trabajo y usa Pexels; si no hay, Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.', ir:'diseno-4', kw:'magnific no aparece pexels openverse recursos stock'},
   {met:'2027', cat:'Diseño', q:'¿Cómo genero las infografías automáticas?', a:'Adjunta los 3 guiones en Word a la skill Infografías y Banners, pega el prompt de producción y revisa cada PDF contra su guion. Si pide las fuentes Barlow, adjúntalas.', ir:'diseno-7', url:['Instructivo de infografías automáticas','insInfoAuto'], kw:'infografia infografias automaticas pdf skill plantilla barlow'},
   {met:'2027', cat:'Diseño', q:'¿Cómo genero el banner?', a:'Con la misma skill: das el nombre exacto de la asignatura y de la maestría y recibes un PNG de 3310 × 1323 px. Está en piloto: si no queda bien, hazlo a mano con las plantillas. Registra el timer «Creación de banner».', ir:'diseno-8', url:['Plantillas de banner','plantBanner'], kw:'banner plantilla png piloto'},
-  {cat:'Para empezar', q:'¿Cómo cargo los documentos en ChatGPT?', a:'Copia el enlace del archivo en Drive y pégalo en el chat, en vez de descargarlo y subirlo. Gastas menos créditos, espacio y tiempo. Necesitas tener conectado el complemento de Google Drive en ChatGPT.', ir:'diseno', kw:'cargar cargo carga subir subo adjuntar documento documentos enlace link drive complemento creditos'},
-  {cat:'Para empezar', q:'¿Con qué genero las imágenes?', a:'Puedes usar los complementos de Canva o de Magnific en ChatGPT. Son una recomendación: sin ellos, ChatGPT también genera las imágenes.', ir:'diseno', kw:'imagen imagenes generar crear canva magnific complemento'},
   {cat:'Para empezar', q:'¿Qué cambió en la metodología 2027?', a:'En diseño, los interactivos van dentro del HTML con la skill H 2.0 y ya no hay Genially; las infografías y el banner salen de una skill. El resto del proceso sigue igual.', ir:'cambios', kw:'cambio cambios nueva metodologia 2027 2026 anterior'},
   {cat:'Video', q:'¿Cómo hago un video en Synthesia?', a:'Pasa el guion por la skill de video en 3 pasos (guion limpio, storyboard y prompt). Luego pega el prompt del paso 3 en Synthesia, configura y genera.', ir:'video-2', kw:'video synthesia hacer avatar guion storyboard'},
   {cat:'Video', q:'¿Qué configuración uso en Synthesia?', a:'Modo Maintain, el avatar que corresponda, duración Medium, en Style el Branding Maestrías EIG y en Delivery Dynamic. Luego haz los ajustes manuales en Edit.', ir:'video-3', kw:'configuracion synthesia maintain medium branding dynamic'},
@@ -969,12 +1019,14 @@ const resumenDe = id => { const r = RESUMENES[id]; return r && typeof r === 'obj
 
 const PROCESO = [['inicio','Inicio',''],['ingreso','Ingreso','1'],['calidad-entrada','Calidad de entrada','2'],['cola','Cola y asignación','3'],
   ['diseno','Diseño','4a'],['video','Video','4b'],['cierre','Cierre','5'],['canvas','Cargue a Canvas','6'],['entrega','Entrega','7']];
-const CONSULTA = [['cambios','Qué cambió en 2027'],['recursos','Biblioteca de recursos'],['lineamientos','Lineamientos'],['faq','Preguntas frecuentes']];
+const CONSULTA = [['tips','Tips'],['cambios','Qué cambió en 2027'],['recursos','Biblioteca de recursos'],['lineamientos','Lineamientos'],['faq','Preguntas frecuentes']];
 const ORDEN = [...PROCESO.map(p=>p[0]), ...CONSULTA.map(c=>c[0])];
 const PASOS = [['ingreso','1','Ingreso'],['calidad-entrada','2','Calidad'],['cola','3','Cola'],['diseno','4','Producción'],['cierre','5','Cierre'],['canvas','6','Canvas'],['entrega','7','Entrega']];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* Texto con frases para copiar: lo que va entre «…» y tiene 20 caracteres o más lleva botón «Copiar» */
+const escP = s => esc(s).replace(/«([^«»]{20,})»/g, (m, t) => `<span class="prompt">«${t}»<button type="button" class="copybtn" data-copy="${t}" aria-label="Copiar esta frase">Copiar</button></span>`);
 const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const EXT = '<svg class="ext" viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L7 9M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEV = '<svg class="chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1062,14 +1114,14 @@ document.querySelectorAll('.tbl table').forEach(t => {
 /* Etapas */
 function etapaHTML(e, i, tipo){
   const id = (tipo==='v'?'video-':'diseno-') + (i+1);
-  const lista = (arr, tag, cls) => `<${tag}${cls?` class="${cls}"`:''}>${arr.map(x=>`<li>${esc(x)}</li>`).join('')}</${tag}>`;
+  const lista = (arr, tag, cls) => `<${tag}${cls?` class="${cls}"`:''}>${arr.map(x=>`<li>${escP(x)}</li>`).join('')}</${tag}>`;
   return `<details class="stage ${tipo}" id="${id}">
     <summary><span class="badge">${i+1}</span><div><h4>${esc(e.t)}${e.pendiente?` <span class="pending">${esc(e.pendienteTxt||'Detalle por documentar')}</span>`:''}</h4><p>${esc(e.r)}</p></div>${CHEV}</summary>
     <div class="body">
       <dl class="kv"><dt>Herramienta</dt><dd>${esc(e.herr)}</dd><dt>Entrada</dt><dd>${esc(e.ent)}</dd><dt>Resultado</dt><dd>${esc(e.res)}</dd></dl>
       ${e.pasos && e.pasos.length ? '<h5>Pasos</h5>'+lista(e.pasos,'ol') : ''}
       ${e.check && e.check.length ? '<h5>Antes de avanzar</h5>'+lista(e.check,'ul','check') : ''}
-      ${e.nota ? `<div class="note">${esc(e.nota)}</div>` : ''}
+      ${e.nota ? `<div class="note">${escP(e.nota)}</div>` : ''}
       ${e.links && e.links.length ? `<div class="links">${e.links.map(([t,u])=>ext(t,u)).join('')}</div>` : ''}
     </div></details>`;
 }
@@ -1094,6 +1146,8 @@ document.querySelectorAll('a[data-rec]').forEach(a => {
 });
 
 /* Preguntas frecuentes */
+const tipHTML = g => PREGUNTAS.filter(p => p.cat === 'Tips' && p.g === g).map(p => `<div class="tip"><h4>${esc(p.q)}</h4><p>${escP(p.a)}</p></div>`).join('');
+$('tipsChat').innerHTML = tipHTML('chat'); $('tipsErrores').innerHTML = tipHTML('errores');
 $('faqList').innerHTML = FAQ.map(([q,a],i)=>`<details class="faq" id="faq-${i+1}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 /* Biblioteca */
@@ -1191,7 +1245,7 @@ const STOP = new Set('el la los las lo le les de del al en y o u a que un una un
 const tokens = s => norm(s).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
 const PREG = () => PREGUNTAS.map((p,i) => [p,i]).filter(([p]) => deMet(p.met));
 function inicioAsk(){
-  const CATS = [...new Set(PREG().map(([p]) => p.cat))];
+  const CATS = [...new Set(PREG().map(([p]) => p.cat))].filter(c => c !== 'Tips');
   askBody.innerHTML = CATS.map(c => `<div class="ask-cat"><h3>${esc(c)}</h3><div class="ask-chips">${
     PREG().map(([p,i]) => p.cat === c ? `<button class="ask-chip" type="button" data-p="${i}">${esc(p.q)}</button>` : '').join('')}</div></div>`).join('');
   askBody.scrollTop = 0;
@@ -1202,7 +1256,7 @@ function responder(i, extra){
   const ir = p.ir ? `<a class="main" href="#${p.ir}" data-cerrar>Ver en el portal: ${esc(TITULO_DE(p.ir))}</a>` : '';
   const url = p.url && PREG_URLS[p.url[1]] ? `<a href="${esc(PREG_URLS[p.url[1]])}" target="_blank" rel="noopener">${esc(p.url[0])}${EXT}</a>` : '';
   askBody.innerHTML = `<button class="ask-back" type="button" data-volver>Todas las preguntas</button>
-    <p class="ask-q">${esc(p.q)}</p><p class="ask-a">${esc(p.a)}</p>
+    <p class="ask-q">${esc(p.q)}</p><p class="ask-a">${escP(p.a)}</p>
     <div class="ask-go">${ir}${url}</div>
     ${relacionadas.length ? `<div class="ask-cat"><h3>${extra && extra.length ? '¿Buscabas otra cosa?' : 'Relacionadas'}</h3><div class="ask-chips">${relacionadas.map(k => `<button class="ask-chip" type="button" data-p="${k}">${esc(PREGUNTAS[k].q)}</button>`).join('')}</div></div>` : ''}`;
   askBody.scrollTop = 0;
@@ -1230,8 +1284,20 @@ function preguntar(texto){
       ? `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}${EXT}</a>` : `<a href="#${x.el}" data-cerrar>${esc(x.t)}</a>`).join('')}</div>` : ''}
     <p class="ask-note">Si es algo que no está en el proceso, pregúntale a coordinación.</p>`;
 }
-function abrirAsk(){ askPanel.hidden = false; askFab.setAttribute('aria-expanded','true'); inicioAsk(); askIn.focus(); }
-function cerrarAsk(){ askPanel.hidden = true; askFab.setAttribute('aria-expanded','false'); askFab.focus({preventScroll:true}); }
+function abrirAsk(){ cerrarTips(true); askPanel.hidden = false; $('fabs').hidden = true; askFab.setAttribute('aria-expanded','true'); inicioAsk(); askIn.focus(); }
+function cerrarAsk(){ askPanel.hidden = true; $('fabs').hidden = false; askFab.setAttribute('aria-expanded','false'); askFab.focus({preventScroll:true}); }
+/* Panel de Tips */
+const tipsPanel = $('tipsPanel'), tipsFab = $('tipsFab');
+function pintarTips(){
+  const grupo = (g, t) => `<div class="ask-cat"><h3>${t}</h3><div class="tips-list">${PREGUNTAS.filter(p => p.cat === 'Tips' && p.g === g).map(p => `<details><summary>${esc(p.q)}</summary><p>${escP(p.a)}</p></details>`).join('')}</div></div>`;
+  $('tipsBody').innerHTML = grupo('chat','Con ChatGPT y las skills') + grupo('errores','Para no cometer errores');
+}
+function abrirTips(){ askPanel.hidden = true; pintarTips(); tipsPanel.hidden = false; $('fabs').hidden = true; tipsFab.setAttribute('aria-expanded','true'); $('tipsClose').focus(); }
+function cerrarTips(silencio){ if (tipsPanel.hidden) return; tipsPanel.hidden = true; $('fabs').hidden = false; tipsFab.setAttribute('aria-expanded','false'); if (!silencio) tipsFab.focus({preventScroll:true}); }
+tipsFab.addEventListener('click', abrirTips);
+$('tipsClose').addEventListener('click', () => cerrarTips());
+$('tipsVer').addEventListener('click', () => cerrarTips(true));
+document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !tipsPanel.hidden) { ev.stopImmediatePropagation(); cerrarTips(); } }, true);
 askFab.addEventListener('click', abrirAsk);
 $('askClose').addEventListener('click', cerrarAsk);
 $('askForm').addEventListener('submit', ev => { ev.preventDefault(); preguntar(askIn.value); });
@@ -1242,6 +1308,16 @@ askBody.addEventListener('click', ev => {
   if (a) { if (a.getAttribute('href') === location.hash) { ev.preventDefault(); mostrar(); } if (innerWidth <= 600) cerrarAsk(); }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !askPanel.hidden) { ev.stopImmediatePropagation(); cerrarAsk(); } }, true);
+
+/* Botones «Copiar» */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest('.copybtn'); if (!b) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const t = b.dataset.copy;
+  const listo = () => { b.textContent = 'Copiado ✓'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'Copiar'; b.classList.remove('ok'); }, 1600); };
+  const plan_b = () => { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); listo(); } catch(e) {} a.remove(); };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(listo, plan_b); else plan_b();
+}, true);
 
 /* Selector de metodología */
 function pintarSelector(){ document.querySelectorAll('.metbar [data-met]').forEach(b => b.setAttribute('aria-pressed', b.dataset.met === METODO)); }

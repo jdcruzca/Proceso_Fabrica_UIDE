@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fábrica de Producción · Proceso y recursos</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏭</text></svg>">
+<script>var m=/[?&]m=2026\b/.test(location.search)?"2026":"2027";document.documentElement.setAttribute("data-met",m);</script>
 <script>var t="dark";try{var g=localStorage.getItem("tema");if(g==="light"||g==="dark")t=g}catch(e){}document.documentElement.setAttribute("data-theme",t);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -262,6 +263,19 @@ main{padding-bottom:110px}
   .ask-panel{right:0;left:0;bottom:0;width:100%;max-height:88vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
 
+/* Metodología 2026 / 2027 */
+:root[data-met="2027"] [data-solo="2026"], :root[data-met="2026"] [data-solo="2027"]{display:none!important}
+.metbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 28px;padding:8px 12px;border-radius:10px;font-size:14.5px;border:1px solid var(--line);background:var(--surface);max-width:var(--wide)}
+.metbar b{font-weight:700}
+.metbar .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-left:auto}
+.metbar .seg button{font:inherit;font-size:14px;padding:5px 12px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.metbar .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:700}
+:root[data-met="2026"] .metbar{background:var(--warn-soft);border-color:var(--warn)}
+:root[data-met="2026"] .metbar .msg{color:var(--warn)}
+.tagmet{display:inline-block;font:700 12px/1.4 "Atkinson Hyperlegible",sans-serif;padding:1px 8px;border-radius:99px;background:var(--video-soft);color:var(--video);vertical-align:middle;margin-left:6px}
+.cmp td:nth-child(2){color:var(--muted)}
+@media (max-width:860px){.metbar .seg{margin-left:0}}
+
 footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)}
 .flash{animation:flash 1.6s ease}
 @keyframes flash{0%,40%{background:var(--soft)}100%{background:transparent}}
@@ -341,6 +355,12 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 </aside>
 
 <main id="main">
+<div class="metbar" role="region" aria-label="Metodología">
+  <span class="msg" data-solo="2027">Metodología <b>2027</b> (vigente, en adopción progresiva): HTML con interactivos e infografías automáticas.</span>
+  <span class="msg" data-solo="2026">Estás viendo la metodología <b>anterior (2026)</b>: Genially aparte, infografías y banner manuales.</span>
+  <a href="#cambios">Qué cambió</a>
+  <span class="seg" role="group" aria-label="Elegir metodología"><button type="button" data-met="2027">2027 · vigente</button><button type="button" data-met="2026">2026 · anterior</button></span>
+</div>
 
 <section id="inicio" class="view wide hero" data-titulo="Inicio">
   <h1 tabindex="-1">Cómo se produce una asignatura</h1>
@@ -351,7 +371,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
     <a class="st" href="#cola"><span class="dot"><span>3</span></span><b>Cola</b><small>Asignación automática</small></a>
     <div class="st prod"><span class="dot"><span>4</span></span>
       <div class="lanes">
-        <a class="lane d" href="#diseno"><b>Diseño</b><small>10 etapas en 3 días hábiles</small></a>
+        <a class="lane d" href="#diseno"><b>Diseño</b><small><span data-solo="2027">9 etapas</span><span data-solo="2026">10 etapas</span> en 3 días hábiles</small></a>
         <a class="lane v" href="#video"><b>Video</b><small>6 videos en 1 día hábil</small></a>
       </div>
     </div>
@@ -362,7 +382,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <div class="start">
     <h2>¿Por dónde empiezo?</h2>
     <div class="paths">
-      <a class="path" href="#diseno"><b>Trabajo en diseño</b><span>Las 10 etapas, con herramienta, pasos y enlaces de cada una.</span></a>
+      <a class="path" href="#diseno"><b>Trabajo en diseño</b><span>Las etapas del frente, con herramienta, pasos y enlaces de cada una.</span></a>
       <a class="path v" href="#video"><b>Trabajo en video</b><span>Del guion al video en Synthesia, y el video del profesor.</span></a>
       <a class="path r" href="#recursos"><b>Busco un archivo</b><span>Instructivos, plantillas, imágenes y manuales del Drive.</span></a>
     </div>
@@ -446,8 +466,8 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 
 <section id="diseno" class="view" data-titulo="Diseño" data-paso="4">
   <h2 tabindex="-1">Frente de diseño</h2>
-  <p class="lead">Diez etapas en orden: cada una produce lo que necesita la siguiente. Verifica cada etapa antes de avanzar.</p>
-  <div class="stage-tools"><h3>Las 10 etapas</h3><button class="linkbtn" type="button" data-toggle="stagesD">Abrir todas</button></div>
+  <p class="lead"><span data-solo="2027">Nueve etapas en orden. El contenido interactivo va dentro del HTML y las infografías y el banner salen de una skill.</span><span data-solo="2026">Diez etapas en orden: cada una produce lo que necesita la siguiente. Verifica cada etapa antes de avanzar.</span></p>
+  <div class="stage-tools"><h3>Las <span data-solo="2027">9</span><span data-solo="2026">10</span> etapas</h3><button class="linkbtn" type="button" data-toggle="stagesD">Abrir todas</button></div>
   <div class="stages" id="stagesD"></div>
   <h3>Lo que entregas al terminar</h3>
   <div class="tbl"><table class="plain">
@@ -459,7 +479,8 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
     <li>Cada recurso está asociado a la clase y al tema correctos.</li>
     <li>Todo está en su carpeta, en versión final y sin archivos faltantes.</li>
   </ul>
-  <p>El detalle completo está en el <a id="lnkProceso" href="#" target="_blank" rel="noopener">Instructivo: Proceso Completo</a>.</p>
+  <p data-solo="2026">El detalle completo está en el <a id="lnkProceso" href="#" target="_blank" rel="noopener">Instructivo: Proceso Completo</a>.</p>
+  <p data-solo="2027">El detalle de las etapas nuevas está en el <a id="lnkH2" href="#" target="_blank" rel="noopener">instructivo de H 2.0</a> y en el <a id="lnkInfoAuto" href="#" target="_blank" rel="noopener">instructivo de infografías y banner automáticos</a>.</p>
 </section>
 
 <section id="video" class="view" data-titulo="Video" data-paso="4">
@@ -489,7 +510,8 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <ul class="check">
     <li>Imágenes completas y de esta materia.</li>
     <li>Título de cada video igual al de la clase, sin logo de Synthesia y con el enlace abierto.</li>
-    <li>Cada Genially corresponde a la materia y a la semana.</li>
+    <li data-solo="2026">Cada Genially corresponde a la materia y a la semana.</li>
+    <li data-solo="2027">Los interactivos de cada HTML funcionan y corresponden a la materia y al tema. En el dashboard este punto todavía aparece como «Genially».</li>
     <li>Banner cargado con los nombres vigentes de la maestría y la materia.</li>
     <li>Nombres de infografías y temas sin errores.</li>
     <li>HTML con su estructura completa.</li>
@@ -545,6 +567,28 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <p>Se están probando formatos de audiopodcast y videopodcast. Los <a data-rec="Nueva metodología: ideas y ejemplos">ejemplos</a> y el <a data-rec="Instructivo AudioPodcast">instructivo de audiopodcast</a> están en la carpeta de metodologías. Mientras no se adopte, el proceso vigente es el de este portal.</p>
 </section>
 
+<section id="cambios" class="view" data-titulo="Qué cambió en 2027">
+  <h2 tabindex="-1">Qué cambió en 2027</h2>
+  <p class="lead">Dos cambios en el frente de diseño: el contenido interactivo pasa a estar dentro del HTML y las infografías y el banner se generan con una skill.</p>
+  <p id="vigenteDesde" hidden></p>
+  <h3>Comparación</h3>
+  <div class="tbl"><table class="cmp">
+    <thead><tr><th>Aspecto</th><th>2026 (anterior)</th><th>2027 (vigente)</th></tr></thead>
+    <tbody>
+      <tr><td>Contenido interactivo</td><td>Un Genially por tema, armado aparte e insertado en el HTML con su enlace.</td><td>Cuatro interactivos dentro de cada HTML, uno después de cada apartado. Ya no se usa Genially en diseño.</td></tr>
+      <tr><td>Skill de HTML</td><td>HTML para Canvas: necesita el Documento de Clase y los enlaces de Genially.</td><td>H 2.0 — Canvas: solo necesita el documento teórico.</td></tr>
+      <tr><td>Recursos visuales</td><td>Placeholders con un prompt cada uno; imágenes con Image Batch Generator.</td><td>Por HTML: un ZIP con los recursos de los interactivos (Magnific) y un TXT con 5 prompts de imagen, que se generan en ChatGPT sin Image Batch Generator.</td></tr>
+      <tr><td>Infografías</td><td>Manuales en Affinity, con plantilla: PDF y editable.</td><td>Automáticas con la skill de infografías: 3 PDF por asignatura, sin editable.</td></tr>
+      <tr><td>Banner</td><td>Manual en Affinity, PNG y editable.</td><td>Con la misma skill, PNG de 3310 × 1323 px. Está en piloto.</td></tr>
+      <tr><td>Etapas de diseño</td><td>10</td><td>9</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Lo que no cambia</h3>
+  <p>Ingreso, calidad de entrada, cola y asignación, el frente de video, el cargue a Canvas y la entrega a UIDE siguen igual.</p>
+  <h3>Cómo ver la metodología anterior</h3>
+  <p>Usa el selector de arriba («2026 · anterior»). Todo el portal cambia: etapas, entregables, biblioteca y Pregúntame. Al volver a abrir el portal, siempre aparece la vigente.</p>
+</section>
+
 <section id="faq" class="view" data-titulo="Preguntas frecuentes">
   <h2 tabindex="-1">Preguntas frecuentes</h2>
   <div id="faqList" style="margin-top:18px"></div>
@@ -566,7 +610,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
 /* =========================================================
    DATOS — edita aquí. Todo lo demás se arma solo.
    ========================================================= */
-const ACTUALIZADO = '18 de noviembre de 2026';
+const ACTUALIZADO = '3 de diciembre de 2026';
 
 const fol = id => 'https://drive.google.com/drive/folders/' + id;
 const fil = id => 'https://drive.google.com/file/d/' + id + '/view';
@@ -605,17 +649,34 @@ const L = {
   manualEIG: fil('1QdnPanG_IUauY7HkXpWLJ85aKV0LokQm'),
   marcaUIDE: fil('1_bYjjEotlHw2g3zJ2sgi8G1uWgXn-8P0'),
   metodologia: fol('1YR57f3Kl10pmoC87Dw3kldQdzLzaRgCU'),
+  // Metodología 2027
+  skillH2: 'https://chatgpt.com/skills?skill_id=6abbe295be5c8191acff54607d70ae80',
+  skillInfoAuto: 'https://chatgpt.com/skills?skill_id=6b06e418636c81919319ddd82fea9578',
+  appsChatGPT: 'https://chatgpt.com/apps?locale=es-419',
+  pexels: 'https://www.pexels.com/license/',
+  openverse: 'https://openverse.org/',
+  extChrome: 'https://chromewebstore.google.com/detail/chatgpt/hehggadaopoacecdllhhajmbjkdcmajg',
+  insH2: fil('1nKTSssHkvU20bm0mTHnMVAYlGFaKLIpp'),
+  insInfoAuto: doc('16d_B71UY3XRrlqw0PEyHaJUGSaCbWvtvkNnYXvV58vw'),
+  skillsDis2027: doc('1A81cFq8pycpfUoqCZn1KdBGxAosKP5z44LQs-SbUMnM'),
+  skillsDis2026: doc('1_qPRzkYvBqMxHnKr_E5BVQGScgVvN0AOB4I6Xlc-s-Y'),
+  metodHTML2027: fol('1C0ONmrsC1kirGW4u0zjyjORH67ZwAqzf'),
+  tutHtmlGenially: fil('1xwcmPvZa4nwJF__Bpr17b88XZOSiEvBx'),
+  tutInfoManual: fil('1y1Rvop5qH6L2mIMeekuBaVN-LdllJm92'),
 };
 
 const ACCESOS = [
   ['Dashboard de producción', L.dashboard],
   ['Drive de la Fábrica', L.driveRaiz],
   ['Registrar una incidencia', L.incidencias],
-  ['Instructivo: Proceso Completo', L.insProceso],
+  ['Skills de Diseño 2027', L.skillsDis2027, '2027'],
+  ['Instructivo: Proceso Completo', L.insProceso, '2026'],
 ];
+/* Desde cuándo aplica la metodología 2027 (déjalo vacío si no hay fecha) */
+const VIGENTE_DESDE = 'Vigente desde el 3 de diciembre de 2026, con adopción progresiva: por ahora la usa parte del equipo de diseño. Si tu materia sigue con la metodología anterior, cambia arriba a «2026 · anterior».';
 
 /* Etapas de diseño: n, título, resumen, herramienta, entrada, resultado, pasos, checklist, enlaces [texto, url] */
-const ETAPAS_DISENO = [
+const ETAPAS_DISENO_2026 = [
   {t:'Recepción y validación', r:'Revisa que los 6 documentos base estén completos y coincidan.',
    herr:'Dashboard + Drive', ent:'La carpeta del curso (botón «Carpeta del curso» en el dashboard).', res:'6 documentos validados.',
    pasos:['Ubica los 3 Documentos de Clase y los 3 “Qué hemos aprendido”. Si falta alguno, no empieces.','Para cada clase, compara los temas del Documento de Clase con los de su “Qué hemos aprendido”.','Si algo no coincide, detén esa parte y regístralo en el documento de incidencias: asignatura, clase, documento y descripción.','Espera la corrección de Diseño Instruccional y vuelve a validar antes de seguir.'],
@@ -636,7 +697,7 @@ const ETAPAS_DISENO = [
    herr:'Skill Guiones Geniallys + Genially', ent:'El Documento de Clase, una clase a la vez.', res:'Un Genially por tema (normalmente 3 a 5 por clase).',
    pasos:['Carga el Documento de Clase 1, pide que valide los temas y genera un guion por tema. Repite con las Clases 2 y 3.','En Genially, dentro de «Fábrica de contenidos», crea la carpeta de la asignatura con Clase 1, 2 y 3.','Duplica las plantillas en la carpeta de cada clase.','Para cada guion: incorpora textos e imágenes, revisa navegación e interactividad y confirma que sea fiel al guion.'],
    check:['Cada Genially está completo y revisado.','Está en la carpeta de su clase.','Está listo para publicar.'],
-   links:[['Skill Guiones Geniallys',L.skillGuionGenially],['Descargar ChatGPT (escritorio)',L.chatgptApp],['Carpeta del equipo en Genially',L.genially],['Instructivo: Geniallys',L.insGenially]]},
+   links:[['Skill Guiones Geniallys',L.skillGuionGenially],['Descargar ChatGPT (escritorio)',L.chatgptApp],['Carpeta del equipo en Genially',L.genially],['Instructivo: Geniallys',L.insGenially],['Tutorial en video: HTML y Geniallys',L.tutHtmlGenially]]},
   {t:'Enlaces embebidos', r:'Reúne en un documento por clase los enlaces de los Genially publicados.',
    herr:'Genially + Drive', ent:'Los Genially terminados de cada clase.', res:'Links Genially Clase 1, 2 y 3, en Drive dentro de la carpeta de Geniallys y descargados en tu carpeta Asignatura.',
    pasos:['Publica cada Genially según el procedimiento establecido.','Copia su enlace o código de inserción (iframe).','Pégalo en el documento de links de su clase, indicando a qué tema pertenece.','Cuando estén los tres documentos, descárgalos a tu carpeta Asignatura.'],
@@ -653,7 +714,7 @@ const ETAPAS_DISENO = [
    herr:'Affinity (guion con la skill Guiones Infografías)', ent:'El guion de infografía de cada clase y la plantilla vigente.', res:'3 infografías (PDF + editable).',
    pasos:['Identifica el guion de la clase y abre la plantilla en Affinity.','Construye la infografía con el guion y el estilo gráfico del proyecto.','Revisa contenido, diagramación y jerarquía visual.','Exporta, guarda en tu carpeta Asignatura y sube PDF y editable a la carpeta de infografías de cada clase.'],
    check:['Hay 3 infografías, una por clase.','El PDF y el editable están en Drive.'],
-   links:[['Skill Guiones Infografías',L.skillGuionInfo],['Plantillas de infografía (oct. 2026)',L.plantInfografia],['Instructivo: Infografías y Banner',L.insInfoBanner]]},
+   links:[['Skill Guiones Infografías',L.skillGuionInfo],['Plantillas de infografía (oct. 2026)',L.plantInfografia],['Instructivo: Infografías y Banner Manuales',L.insInfoBanner],['Tutorial en video',L.tutInfoManual]]},
   {t:'Imágenes para los HTML', r:'Las imágenes de cada HTML, generadas en lote a partir de sus prompts.',
    herr:'Skill Image Batch Generator (ChatGPT, pestaña Work)', ent:'Los documentos de prompts de imagen que dejó la etapa de HTML.', res:'Un archivo .zip con las 5 imágenes de cada HTML, ya nombradas.',
    pasos:['Descarga los documentos de prompts de la carpeta de imágenes de la clase.','En ChatGPT, abre un chat nuevo en la pestaña Work. Con el botón (+), elige la skill Image Batch Generator.','Carga el documento de prompts.','Cuando termine, descarga el .zip y revisa que las imágenes estén completas y bien nombradas.','Súbelas a la carpeta renders, dentro de la carpeta de imágenes de la clase: cada conjunto en su propia carpeta, con el nombre de su tema.','Repite hasta completar las tres clases.'],
@@ -664,14 +725,54 @@ const ETAPAS_DISENO = [
    herr:'Affinity', ent:'Nombre de la asignatura y de la maestría + plantilla de banner.', res:'1 banner en PNG + editable.',
    pasos:['Confirma los nombres vigentes de la asignatura y la maestría.','Crea el banner con la plantilla, respetando dimensiones y lineamientos.','Revisa composición, legibilidad y coherencia visual.','Exporta en PNG y sube PNG y editable a la carpeta Fábrica.','Registra el trabajo con el timer «Creación de banner»: así el dashboard lo da por hecho en el cierre.'],
    check:['Los nombres de maestría y materia son los vigentes.'],
-   links:[['Plantillas de banner',L.plantBanner],['Instructivo: Infografías y Banner',L.insInfoBanner]]},
+   links:[['Plantillas de banner',L.plantBanner],['Instructivo: Infografías y Banner Manuales',L.insInfoBanner]]},
   {t:'Revisión final', r:'Confirma que están todos los entregables antes de dar la materia por terminada.',
    herr:'—', ent:'Todo lo anterior.', res:'Asignatura completa, lista para el cierre.',
    pasos:['Revisa la tabla de entregables de abajo y el checklist final.'],
    check:[], links:[]},
 ];
 
-const ENTREGABLES_DISENO = [
+/* Metodología 2027: las etapas 1 a 3 son iguales a las de 2026 */
+const ETAPAS_DISENO_2027 = [
+  ETAPAS_DISENO_2026[0], ETAPAS_DISENO_2026[1], ETAPAS_DISENO_2026[2],
+  {t:'HTML interactivo con H 2.0', r:'Un HTML por subtema con 4 interactivos, más sus recursos y prompts de imagen.',
+   herr:'Skill «H 2.0 — Canvas» en ChatGPT (Work) + Magnific', ent:'Solo el documento teórico de la clase, cargado como enlace de Drive. Ya no se necesitan Genially ni documentos de links.', res:'Por subtema: el HTML, un ZIP con los recursos de los interactivos (con FUENTES_RECURSOS.txt) y un TXT con 5 prompts de imagen (CXX_TXX_IMAGES.txt).',
+   pasos:['Solo la primera vez: instala la skill H 2.0 en tu cuenta y añade la app Magnific desde el directorio de apps de ChatGPT.','Abre una conversación nueva en Work (no en Chat) y elige la skill «H 2.0 — Canvas». No uses «HTML para Canvas»: es la del proceso anterior.','Adjunta el documento teórico como enlace de Drive y pide primero el Mapa Maestro: «Usa @crear-html-canvas-h-2. Adjunto el documento teórico. Léelo completo y prepara primero el Mapa Maestro para revisión; todavía no produzcas los HTML.»','Revisa el Mapa Maestro: por subtema, su código y título original, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Si está bien: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.»','Revisa el HTML: tema, título, introducción con imagen, 4 apartados y un interactivo después de cada uno. Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].»','Cuando esté listo: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.» Descarga el ZIP y el TXT y guárdalos junto con su HTML.','Repite hasta completar todos los subtemas del mapa. Nunca pases al siguiente sin aprobar el actual.'],
+   check:['Hay un HTML por subtema, con 4 apartados y un interactivo después de cada uno.','Los recursos del autor (figuras, tablas, fórmulas, código, anexos) están en su lugar.','Los interactivos funcionan, son formativos y no califican ni guardan respuestas.','Cada HTML tiene su ZIP de recursos, con FUENTES_RECURSOS.txt, y su TXT de 5 prompts.'],
+   nota:'Si Magnific no aparece, no detengas el trabajo: pide revisar el acceso y usa Pexels; después Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.',
+   links:[['Skill H 2.0 — Canvas',L.skillH2],['Directorio de apps (Magnific)',L.appsChatGPT],['Instructivo: H 2.0',L.insH2],['Canvas EIG',L.canvasEIG],['Licencia de Pexels',L.pexels],['Openverse',L.openverse]]},
+  {t:'Imágenes editoriales', r:'Las 5 imágenes de cada HTML: introducción y un apartado cada una.',
+   herr:'Herramienta de imágenes de ChatGPT (no se usa Image Batch Generator)', ent:'El TXT de prompts de cada HTML (CXX_TXX_IMAGES.txt).', res:'5 imágenes por HTML, nombradas y guardadas por tema.',
+   pasos:['Abre el TXT de prompts del HTML.','Genera una imagen por prompt: una para la introducción y una por cada apartado.','Revisa que cada imagen represente bien el contenido y nómbrala con la convención del equipo.','Guárdalas en la carpeta de imágenes de la clase, en una carpeta con el nombre del tema.'],
+   check:['Cada HTML tiene sus 5 imágenes.','Están nombradas y en la carpeta de su tema.'],
+   nota:'Estas imágenes no vienen en el ZIP de H 2.0: se generan aparte.',
+   links:[['Instructivo: H 2.0 (sección 4)',L.insH2]]},
+  {t:'Guiones de infografía', r:'Un guion por clase, listo para la skill de infografías.',
+   herr:'Skill Guiones Infografías', ent:'El Documento de Clase de cada clase.', res:'3 guiones en Word (.docx), identificados como C1, C2 y C3.',
+   pasos:['Abre la skill Guiones Infografías y adjunta el documento de cada clase.','Revisa que cada guion tenga título, introducción, 3 temas con 3 ítems cada uno y conclusión.','Guarda cada guion como Word con su clase en el nombre (C1, C2 y C3).'],
+   check:['Cada guion tiene los 5 bloques completos.','El título es exacto al del documento.'],
+   links:[['Skill Guiones Infografías',L.skillGuionInfo]]},
+  {t:'Infografías automáticas', r:'Las 3 infografías en PDF, generadas con la skill.',
+   herr:'Skill «Infografías y Banners EIG/UIDE» en ChatGPT', ent:'Los 3 guiones en Word, el nombre de la maestría y de la asignatura, y las fuentes Barlow a mano.', res:'INFOGRAFIA_C1, C2 y C3_ASIGNATURA.pdf, de una página cada una.',
+   pasos:['Abre un chat nuevo para la asignatura, elige la skill y adjunta los 3 guiones.','Pega el prompt: «Genera las tres infografías de esta asignatura siguiendo las plantillas institucionales EIG/UIDE aprobadas. Genera las fotografías necesarias, selecciona los íconos temáticos, conserva íntegramente el contenido de los guiones y realiza los controles de calidad. Entrega los tres PDF finales, uno por cada clase.»','Si la skill pide imágenes o las fuentes Barlow, adjúntalas indicando clase y sección. No aceptes otra tipografía.','Revisa cada PDF contra su guion: Clase 1 diseño A, Clase 2 diseño B y Clase 3 diseño C.','Para corregir, adjunta una captura y pide el cambio solo en esa clase y sección.','Sube los PDF a la carpeta Fábrica de la materia, en la sección Infografías de cada clase.'],
+   check:['Los 5 bloques de cada guion están completos, sin texto inventado ni cortado.','Cada clase conserva su diseño, fondos y logos oficiales.','Fotos e íconos coherentes, sin deformaciones.','Tipografía Barlow, sin desbordes ni faltas.','Una página por PDF y sin la marca «BORRADOR - NO PUBLICAR».'],
+   nota:'Las infografías se entregan solo en PDF: con la skill ya no hay editable de Affinity.',
+   links:[['Skill Infografías y Banners',L.skillInfoAuto],['Instructivo: Infografías y Banner Automáticos',L.insInfoAuto],['Fuentes tipográficas',fol('1b5o5wYcwPelolRZFZjcv0K_JFU3bJwvp')]]},
+  {t:'Banner automático', r:'El banner de la asignatura con la misma skill. En piloto.',
+   herr:'Skill «Infografías y Banners EIG/UIDE» en ChatGPT', ent:'Los nombres exactos de la asignatura y de la maestría. No necesita guion.', res:'BANNER_ASIGNATURA.png de 3310 × 1323 px.',
+   pasos:['Pide el banner en el mismo chat o en uno nuevo: «Genera el banner institucional de la asignatura [nombre exacto] de la maestría [nombre exacto]. Usa la plantilla EIG/UIDE, una persona recortada y un fondo pertinente. Conserva los logos y entrega el PNG de 3310 × 1323 px tras revisar el resultado.»','Adjunta una persona en PNG transparente o pide que la genere.','Revisa nombres, legibilidad, logos y contraste del fondo.','Sube el PNG a la carpeta Fábrica de la materia, fuera de las carpetas de clase.','Registra el trabajo con el timer «Creación de banner»: así el dashboard lo da por hecho en el cierre.'],
+   check:['Nombres exactos de asignatura y maestría, sin cortes.','PNG de 3310 × 1323 px, con logos y persona limpia.'],
+   nota:'El banner automático está en piloto. Si el resultado no queda bien, hazlo a mano con las plantillas de banner.',
+   links:[['Skill Infografías y Banners',L.skillInfoAuto],['Instructivo: Infografías y Banner Automáticos',L.insInfoAuto],['Plantillas de banner (manual)',L.plantBanner]]},
+  ETAPAS_DISENO_2026[9],
+];
+
+const ENTREGABLES_DISENO_2027 = [
+  ['Documentos de Clase validados','3'],['Documentos “Qué hemos aprendido” validados','3'],['Estructuras Canvas','3'],
+  ['HTML interactivos','1 por subtema'],['ZIP de recursos de interactivos (con FUENTES_RECURSOS.txt)','1 por HTML'],['TXT de prompts de imagen','1 por HTML'],
+  ['Imágenes editoriales','5 por HTML'],['Guiones de infografía (Word)','3'],['Infografías (PDF)','3'],['Banner (PNG 3310 × 1323)','1'],
+];
+const ENTREGABLES_DISENO_2026 = [
   ['Documentos de Clase validados','3'],['Documentos “Qué hemos aprendido” validados','3'],['Estructuras Canvas','3'],
   ['Guiones de Genially','1 por tema'],['Genially terminados','1 por tema'],['Documentos de enlaces embebidos','3'],
   ['HTML','1 por tema'],['Prompts de imagen','1 por placeholder'],['Imágenes','5 por HTML (1 por placeholder)'],
@@ -702,27 +803,33 @@ const ETAPAS_VIDEO = [
 
 /* Biblioteca: [nombre, frente (d=diseño, v=video, l=lineamientos, e=equipo), tipo, se usa en, url] */
 const RECURSOS = [
-  ['Instructivo: Proceso Completo','d','Instructivo','Todo el proceso de diseño',L.insProceso],
-  ['Instructivo: HTML','d','Instructivo','Etapa 6',L.insHTML],
-  ['Instructivo: Imágenes','d','Instructivo','Etapa 8',L.insImagenes],
-  ['Instructivo: Geniallys','d','Instructivo','Etapa 4',L.insGenially],
-  ['Instructivo: Infografías y Banner','d','Instructivo','Etapas 7 y 9',L.insInfoBanner],
-  ['Skills de Diseño (oct. 2026)','d','Guía de skills','Etapas 4, 6, 7 y 8',doc('1_qPRzkYvBqMxHnKr_E5BVQGScgVvN0AOB4I6Xlc-s-Y')],
+  ['Instructivo: H 2.0 (HTML interactivo)','d','Instructivo','Etapa 4',L.insH2,'2027'],
+  ['Instructivo: Infografías y Banner Automáticos','d','Instructivo','Etapas 7 y 8',L.insInfoAuto,'2027'],
+  ['Skills de Diseño 2027','d','Guía de skills','Etapas 4 a 8',L.skillsDis2027,'2027'],
+  ['Nueva metodología HTML 2027: catálogo de interacciones y ejemplos','d','Referencia','Etapa 4',L.metodHTML2027,'2027'],
+  ['Instructivo: Proceso Completo','d','Instructivo','Todo el proceso de diseño',L.insProceso,'2026'],
+  ['Instructivo: HTML','d','Instructivo','Etapa 6',L.insHTML,'2026'],
+  ['Tutorial en video: HTML y Geniallys','d','Video','Etapas 4 a 6',L.tutHtmlGenially,'2026'],
+  ['Instructivo: Imágenes','d','Instructivo','Etapa 8',L.insImagenes,'2026'],
+  ['Instructivo: Geniallys','d','Instructivo','Etapa 4',L.insGenially,'2026'],
+  ['Instructivo: Infografías y Banner Manuales','d','Instructivo','Etapas 7 y 9',L.insInfoBanner,'2026'],
+  ['Tutorial en video: infografías, banner e imágenes manuales','d','Video','Etapas 7 a 9',L.tutInfoManual,'2026'],
+  ['Skills de Diseño (oct. 2026)','d','Guía de skills','Etapas 4, 6, 7 y 8',L.skillsDis2026,'2026'],
   ['Plantilla carpeta Fábrica','d','Plantilla','Etapa 3',L.carpetaFabrica],
   ['Recursos de diseño (carpeta)','d','Carpeta','Todas',L.recursosDiseno],
-  ['Plantillas de infografía, versión oct. 2026 (Affinity, Illustrator, Canva)','d','Plantilla','Etapa 7',L.plantInfografia],
-  ['Plantillas de infografía, versiones anteriores','d','Plantilla (histórico)','—',fol('1YL3B1ovPsHzyC5trhjT1f3Dn2T_EhcKw')],
-  ['Plantilla de infografía en Canva (enlace)','d','Plantilla','Etapa 7',doc('1Hlutadl2kFUriXnCNy6XipXTB2TmfyN0l9Y7IfL03Xg')],
-  ['Fuentes tipográficas de infografías','d','Fuentes','Etapa 7',fol('1b5o5wYcwPelolRZFZjcv0K_JFU3bJwvp')],
-  ['Referentes de infografía','d','Referencia','Etapa 7',doc('1TmBaFRpoE_Zl1j6Hzyzlq-ZTgnQdUz85vM37-rSQSyc')],
-  ['Infografías con NotebookLM','d','Referencia','Etapa 7',fil('1Hza0R2_WyLk60h47ic-BVN9GneyJcOqv')],
-  ['Atajos Affinity vs. Illustrator','d','Guía','Etapas 7 y 9',fil('1uWfnRvdmLtFQDtynEzVb10QYFdKyWB2V')],
-  ['Plantillas de banner (Affinity, Illustrator)','d','Plantilla','Etapa 9',L.plantBanner],
+  ['Plantillas de infografía, versión oct. 2026 (Affinity, Illustrator, Canva)','d','Plantilla','Etapa 7',L.plantInfografia,'2026'],
+  ['Plantillas de infografía, versiones anteriores','d','Plantilla (histórico)','—',fol('1YL3B1ovPsHzyC5trhjT1f3Dn2T_EhcKw'),'2026'],
+  ['Plantilla de infografía en Canva (enlace)','d','Plantilla','Etapa 7',doc('1Hlutadl2kFUriXnCNy6XipXTB2TmfyN0l9Y7IfL03Xg'),'2026'],
+  ['Fuentes tipográficas de infografías','d','Fuentes (Barlow)','Etapa 7',fol('1b5o5wYcwPelolRZFZjcv0K_JFU3bJwvp')],
+  ['Referentes de infografía','d','Referencia','Etapa 7',doc('1TmBaFRpoE_Zl1j6Hzyzlq-ZTgnQdUz85vM37-rSQSyc'),'2026'],
+  ['Infografías con NotebookLM','d','Referencia','Etapa 7',fil('1Hza0R2_WyLk60h47ic-BVN9GneyJcOqv'),'2026'],
+  ['Atajos Affinity vs. Illustrator','d','Guía','Etapas 7 y 9',fil('1uWfnRvdmLtFQDtynEzVb10QYFdKyWB2V'),'2026'],
+  ['Plantillas de banner (Affinity, Illustrator)','d','Plantilla',{'2026':'Etapa 9','2027':'Banner manual (respaldo)'},L.plantBanner],
   ['Banco de imágenes','d','Carpeta','Etapas 4 y 8',fol('14k3l0gteUSzxnlua9Mm1GCfN8NhBwjuO')],
   ['Fondos de la Clase 1, vino (34)','d','Imágenes','Clase 1',fol('1yW2cKeo9BjVhl9T-QI14-SVYitUkaOz7')],
   ['Fondos de la Clase 2, beige (34)','d','Imágenes','Clase 2',fol('1XBxYqCBBXTB6rR2JMfnF_Wv_MSwoF7yQ')],
   ['Fondos de la Clase 3, negro (34)','d','Imágenes','Clase 3',fol('1oApmwKgpEmhOo-XPfPw6LiYkxS5Ng_70')],
-  ['Portadillas de Genially (Clases 1 a 3)','d','Imágenes','Etapa 4',fol('17T3IOlTIuc5BDFei-3aHI1XpJlalV71z')],
+  ['Portadillas de Genially (Clases 1 a 3)','d','Imágenes','Etapa 4',fol('17T3IOlTIuc5BDFei-3aHI1XpJlalV71z'),'2026'],
   ['Avatares','d','Imágenes','Etapas 4 y 8',fol('1gIlLQlNnfTF6tKRKbxyT0b5n-DgrkCE_')],
   ['Ilustraciones PNG','d','Imágenes','Etapas 4 y 8',fol('1dd1hCmrAoFQNJ3wp48yeENrZAiO-e2qS')],
   ['Íconos PNG','d','Íconos','Etapas 4, 6 y 7',fol('1C_PNsqblbkYVZJfoLPydcAOe7JnrqzuQ')],
@@ -778,7 +885,8 @@ const RESUMENES = {
   'ingreso': 'Una asignatura entra a la Fábrica cuando Diseño Instruccional entrega su carpeta y se registra en el dashboard. La carpeta trae seis documentos base: un Documento de Clase y un documento de Qué hemos aprendido por cada una de las tres clases, además de los guiones de video. La fecha de lanzamiento ordena toda la cola. Si una materia pasa su tope de fábrica, que es el lanzamiento menos diez días hábiles, queda Vencida y va primero.',
   'calidad-entrada': 'Antes de entrar a la cola, Calidad revisa cada materia nueva con una pauta de nueve puntos. Mientras está en revisión, no se asigna ni admite timers. Si algo falla, vuelve a Diseño Instruccional para corregir y luego pasa a una nueva ronda. Cuando los nueve puntos están bien, la materia entra a la cola. Si pasa un día hábil sin movimiento, el dashboard lo marca.',
   'cola': 'Nadie asigna materias a mano: el dashboard te da la siguiente según la fecha de lanzamiento, con las vencidas primero, y te reserva la próxima antes de que termines. El plazo empieza a contar desde que se te asigna la materia. Si una materia pasa un día hábil sin trabajo y hay alguien libre, pasa a esa persona. Usa un solo timer a la vez y avisa a coordinación si activas uno por error. La meta en diseño es una asignatura cada tres días hábiles, y en video, una por día.',
-  'diseno': 'El frente de diseño tiene diez etapas en orden. Primero validas los seis documentos base y armas las estructuras de Canvas. Después preparas las carpetas, haces los guiones y los Genially, y reúnes sus enlaces por clase. Luego generas los HTML con la skill HTML para Canvas, aprobando el mapa maestro y revisando cada HTML en Canvas antes de pedir sus prompts de imagen. Después vienen las infografías, las imágenes con la skill Image Batch Generator y el banner. Al final revisas que estén todos los entregables.',
+  'diseno': {'2026': 'El frente de diseño tiene diez etapas en orden. Primero validas los seis documentos base y armas las estructuras de Canvas. Después preparas las carpetas, haces los guiones y los Genially, y reúnes sus enlaces por clase. Luego generas los HTML con la skill HTML para Canvas, aprobando el mapa maestro y revisando cada HTML en Canvas antes de pedir sus prompts de imagen. Después vienen las infografías, las imágenes con la skill Image Batch Generator y el banner. Al final revisas que estén todos los entregables.',
+    '2027': 'El frente de diseño tiene nueve etapas. Primero validas los seis documentos base, armas las estructuras de Canvas y preparas las carpetas. Después, con la skill H 2.0, generas un HTML por subtema con cuatro interactivos: apruebas el mapa maestro, revisas cada HTML y, al aprobarlo, recibes un ZIP de recursos y un archivo con cinco prompts de imagen. Luego generas esas cinco imágenes. Después haces los guiones de infografía y, con la skill de infografías, produces los tres PDF y el banner, que está en piloto. Al final revisas que estén todos los entregables.'},
   'video': 'Por cada asignatura se producen seis videos: la introducción, uno por cada clase, el video del profesor y el Genially de recursos de aprendizaje. Para los videos con avatar, pasas el guion por la skill de video en tres pasos: guion limpio, storyboard y prompt. Luego pegas ese prompt en Synthesia, con el modo Maintain, duración Medium, el branding de Maestrías EIG y la entrega Dynamic. El video del profesor lo graba el docente y en edición se le agregan las cortinillas.',
   'cierre': 'Cuando la producción llega al cien por ciento, falta el cierre para que la materia quede Completada. El cierre tiene dos partes: el banner, que se registra con su timer, y una revisión de seis puntos en la pestaña Cierre, que cualquier persona del equipo puede marcar. Mientras falte, el dashboard muestra noventa y nueve por ciento.',
   'canvas': 'Con la materia cerrada, se monta en Canvas y se verifica con un checklist de ocho puntos: la maquetación de cada clase, la estructura según la matriz, los resultados de aprendizaje, los quizzes, Qué hemos aprendido, las conclusiones, los nombres y que los enlaces y videos abran. Al terminar se anota qué se encontró y si se corrigió.',
@@ -794,13 +902,22 @@ const PREGUNTAS = [
   {cat:'Para empezar', q:'¿Quién me asigna la siguiente materia?', a:'El dashboard, de forma automática y según la fecha de lanzamiento, con las vencidas primero. Además te reserva la próxima antes de que termines. Nadie asigna materias a mano.', ir:'cola', kw:'asignar asignacion siguiente cola reserva'},
   {cat:'Para empezar', q:'¿Cuánto tiempo tengo por materia?', a:'3 días hábiles en diseño y 1 día hábil en video. El plazo empieza a contar desde que se te asigna la materia, aunque no hayas iniciado un timer.', ir:'cola', kw:'tiempo plazo dias meta cuanto'},
   {cat:'Para empezar', q:'¿Cómo abro una skill en ChatGPT?', a:'Usa ChatGPT de escritorio. Abre un chat nuevo en la pestaña Work y, con el botón (+) de la barra de escritura, elige la skill. Trabaja cada clase en un chat distinto.', ir:'diseno-6', url:['Skills de Diseño','skills'], kw:'skill chatgpt abrir work boton usar'},
-  {cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas, un guion y un Genially por tema, 3 documentos de enlaces, un HTML por tema con sus prompts, 5 imágenes por HTML, 3 infografías y el banner.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
-  {cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La skill de Estructuras Canvas (etapa 2) está por confirmar.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
-  {cat:'Diseño', q:'¿Cómo armo los documentos de links de Genially?', a:'Publica cada Genially, copia su enlace o código de inserción (iframe) y pégalo en el documento de links de su clase, indicando el tema. Guarda los 3 documentos en la carpeta de Geniallys en Drive y descárgalos a tu carpeta Asignatura.', ir:'diseno-5', kw:'links enlaces genially iframe insercion publicar documento'},
-  {cat:'Diseño', q:'¿Qué es el mapa maestro del HTML?', a:'Es lo primero que entrega la skill HTML para Canvas: los temas, los 4 apartados de cada HTML, el Genially de cada uno y los recursos adicionales (tablas, figuras, códigos, anexos). Debes aprobarlo antes de que genere los HTML, porque guía todo el proceso.', ir:'diseno-6', kw:'mapa maestro html aprobar apartados'},
-  {cat:'Diseño', q:'¿Cuándo escribo «Aprobado» y «continúa»?', a:'«Aprobado», después de revisar el HTML en Canvas: la skill entrega sus prompts de imagen. «continúa», cuando ya pegaste esos prompts en su documento: la skill pasa al siguiente HTML.', ir:'diseno-6', kw:'aprobado continua prompts html canvas'},
-  {cat:'Diseño', q:'¿Dónde guardo las imágenes generadas?', a:'En la carpeta renders, dentro de la carpeta de imágenes de cada clase. Cada conjunto va en su propia carpeta, con el nombre de su tema.', ir:'diseno-8', kw:'imagenes guardar renders carpeta zip'},
+  {met:'2026', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas, un guion y un Genially por tema, 3 documentos de enlaces, un HTML por tema con sus prompts, 5 imágenes por HTML, 3 infografías y el banner.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
+  {met:'2026', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La skill de Estructuras Canvas (etapa 2) está por confirmar.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
+  {met:'2026', cat:'Diseño', q:'¿Cómo armo los documentos de links de Genially?', a:'Publica cada Genially, copia su enlace o código de inserción (iframe) y pégalo en el documento de links de su clase, indicando el tema. Guarda los 3 documentos en la carpeta de Geniallys en Drive y descárgalos a tu carpeta Asignatura.', ir:'diseno-5', kw:'links enlaces genially iframe insercion publicar documento'},
+  {met:'2026', cat:'Diseño', q:'¿Qué es el mapa maestro del HTML?', a:'Es lo primero que entrega la skill HTML para Canvas: los temas, los 4 apartados de cada HTML, el Genially de cada uno y los recursos adicionales (tablas, figuras, códigos, anexos). Debes aprobarlo antes de que genere los HTML, porque guía todo el proceso.', ir:'diseno-6', kw:'mapa maestro html aprobar apartados'},
+  {met:'2026', cat:'Diseño', q:'¿Cuándo escribo «Aprobado» y «continúa»?', a:'«Aprobado», después de revisar el HTML en Canvas: la skill entrega sus prompts de imagen. «continúa», cuando ya pegaste esos prompts en su documento: la skill pasa al siguiente HTML.', ir:'diseno-6', kw:'aprobado continua prompts html canvas'},
+  {met:'2026', cat:'Diseño', q:'¿Dónde guardo las imágenes generadas?', a:'En la carpeta renders, dentro de la carpeta de imágenes de cada clase. Cada conjunto va en su propia carpeta, con el nombre de su tema.', ir:'diseno-8', kw:'imagenes guardar renders carpeta zip'},
   {cat:'Diseño', q:'¿Qué hago si los documentos no coinciden?', a:'No empieces esa parte. Regístralo en el documento de incidencias (asignatura, clase, documento y qué pasa) y espera la corrección de Diseño Instruccional.', ir:'diseno-1', url:['Documento de incidencias','incidencias'], kw:'documentos no coinciden falta incidencia error'},
+  {met:'2027', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas; por cada subtema, un HTML con 4 interactivos, su ZIP de recursos y su TXT de prompts; 5 imágenes por HTML; 3 guiones de infografía, 3 infografías en PDF y el banner en PNG.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
+  {met:'2027', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: H 2.0 — Canvas. Etapa 6: Guiones Infografías. Etapas 7 y 8: Infografías y Banners EIG/UIDE. Etapa 5: la herramienta de imágenes de ChatGPT, sin Image Batch Generator. La skill de Estructuras Canvas (etapa 2) está por confirmar.', ir:'diseno', url:['Skills de Diseño 2027','skills2027'], kw:'skill skills herramienta etapa cual'},
+  {met:'2027', cat:'Diseño', q:'¿Se siguen haciendo Geniallys?', a:'En diseño, no. El contenido interactivo ahora va dentro de cada HTML: H 2.0 pone un interactivo después de cada uno de los 4 apartados.', ir:'diseno-4', kw:'genially geniallys interactivo siguen'},
+  {met:'2027', cat:'Diseño', q:'¿Qué es el Mapa Maestro de H 2.0?', a:'Es lo primero que entrega H 2.0: por subtema, su código y título, 4 apartados, el interactivo de cada apartado y los recursos y anexos asignados. Lo apruebas antes de que genere los HTML.', ir:'diseno-4', kw:'mapa maestro html aprobar apartados interactivo'},
+  {met:'2027', cat:'Diseño', q:'¿Qué frases uso con H 2.0?', a:'Para aprobar el mapa: «Apruebo el Mapa Maestro. Continúa con el HTML del primer subtema.» Para pedir cambios: «En el subtema [código], ajusta [apartado o interactivo] así: [cambio].» Para aprobar una unidad: «Aprobado. Entrega los recursos y prompts de esta unidad y continúa con el siguiente subtema.»', ir:'diseno-4', kw:'aprobado continua frases h2 apruebo cambios'},
+  {met:'2027', cat:'Diseño', q:'Magnific no aparece, ¿qué hago?', a:'No detengas el trabajo. Pide que revisen el acceso del espacio de trabajo y usa Pexels; si no hay, Openverse, verificando licencia y autoría. Genera una imagen solo si el interactivo la necesita y no hay una de stock.', ir:'diseno-4', kw:'magnific no aparece pexels openverse recursos stock'},
+  {met:'2027', cat:'Diseño', q:'¿Cómo genero las infografías automáticas?', a:'Adjunta los 3 guiones en Word a la skill Infografías y Banners, pega el prompt de producción y revisa cada PDF contra su guion. Si pide las fuentes Barlow, adjúntalas.', ir:'diseno-7', url:['Instructivo de infografías automáticas','insInfoAuto'], kw:'infografia infografias automaticas pdf skill plantilla barlow'},
+  {met:'2027', cat:'Diseño', q:'¿Cómo genero el banner?', a:'Con la misma skill: das el nombre exacto de la asignatura y de la maestría y recibes un PNG de 3310 × 1323 px. Está en piloto: si no queda bien, hazlo a mano con las plantillas. Registra el timer «Creación de banner».', ir:'diseno-8', url:['Plantillas de banner','plantBanner'], kw:'banner plantilla png piloto'},
+  {cat:'Para empezar', q:'¿Qué cambió en la metodología 2027?', a:'En diseño, los interactivos van dentro del HTML con la skill H 2.0 y ya no hay Genially; las infografías y el banner salen de una skill. El resto del proceso sigue igual.', ir:'cambios', kw:'cambio cambios nueva metodologia 2027 2026 anterior'},
   {cat:'Video', q:'¿Cómo hago un video en Synthesia?', a:'Pasa el guion por la skill de video en 3 pasos (guion limpio, storyboard y prompt). Luego pega el prompt del paso 3 en Synthesia, configura y genera.', ir:'video-2', kw:'video synthesia hacer avatar guion storyboard'},
   {cat:'Video', q:'¿Qué configuración uso en Synthesia?', a:'Modo Maintain, el avatar que corresponda, duración Medium, en Style el Branding Maestrías EIG y en Delivery Dynamic. Luego haz los ajustes manuales en Edit.', ir:'video-3', kw:'configuracion synthesia maintain medium branding dynamic'},
   {cat:'Video', q:'¿Cómo debe grabar el profesor su video?', a:'Con el celular en horizontal a la altura de los ojos, luz natural, lugar silencioso y plano medio. Saluda, dice su nombre, quién es y su experiencia.', ir:'video-4', kw:'profesor docente grabar video grabacion'},
@@ -812,14 +929,16 @@ const PREGUNTAS = [
   {cat:'Cierre y entrega', q:'¿Qué revisa el cierre?', a:'Imágenes completas, títulos de video iguales a la clase y sin logo de Synthesia, Genially de la materia y la semana, banner con nombres vigentes, nombres sin errores y HTML completo.', ir:'cierre', kw:'cierre revision seis puntos'},
   {cat:'Cierre y entrega', q:'¿Por qué no salió el correo a UIDE?', a:'Para que salga, la materia necesita el cierre completo y el enlace del curso registrado. Si las dos cosas están, avisa a coordinación.', ir:'entrega', kw:'correo email uide entrega no salio'},
   {cat:'Cierre y entrega', q:'¿Qué se revisa al cargar a Canvas?', a:'Un checklist de 8 puntos: maquetación por clase, estructura según la matriz, resultados de aprendizaje, quizzes, Qué hemos aprendido, conclusiones, nombres y que enlaces y videos abran.', ir:'canvas', kw:'canvas cargue montar checklist'},
-  {cat:'Archivos', q:'¿Dónde están las plantillas de infografía?', a:'En la carpeta de plantillas de infografía, versión de octubre de 2026, para Affinity, Illustrator y Canva.', ir:'recursos', url:['Plantillas de infografía','plantInfografia'], kw:'plantilla infografia affinity'},
-  {cat:'Archivos', q:'¿Dónde está la plantilla del banner?', a:'En la carpeta de plantillas de banner, para Affinity e Illustrator. Antes de crearlo, confirma los nombres vigentes de la maestría y la materia.', ir:'diseno-9', url:['Plantillas de banner','plantBanner'], kw:'plantilla banner affinity'},
+  {met:'2026', cat:'Archivos', q:'¿Dónde están las plantillas de infografía?', a:'En la carpeta de plantillas de infografía, versión de octubre de 2026, para Affinity, Illustrator y Canva.', ir:'recursos', url:['Plantillas de infografía','plantInfografia'], kw:'plantilla infografia affinity'},
+  {met:'2026', cat:'Archivos', q:'¿Dónde está la plantilla del banner?', a:'En la carpeta de plantillas de banner, para Affinity e Illustrator. Antes de crearlo, confirma los nombres vigentes de la maestría y la materia.', ir:'diseno-9', url:['Plantillas de banner','plantBanner'], kw:'plantilla banner affinity'},
   {cat:'Archivos', q:'¿Dónde están los fondos por clase?', a:'En el banco de imágenes: vino para la Clase 1, beige para la Clase 2 y negro para la Clase 3.', ir:'recursos', url:['Banco de imágenes','banco'], kw:'fondos clase colores banco imagenes'},
   {cat:'Archivos', q:'¿Dónde pido vacaciones?', a:'Con el formato de solicitud de vacaciones. Avisa también a coordinación para pausarte en el dashboard.', ir:'recursos', url:['Formato de vacaciones','vacaciones'], kw:'vacaciones permiso ausencia'},
 ];
 /* Enlaces externos que usa Pregúntame */
 const PREG_URLS = {
   skills: doc('1_qPRzkYvBqMxHnKr_E5BVQGScgVvN0AOB4I6Xlc-s-Y'),
+  skills2027: L.skillsDis2027,
+  insInfoAuto: L.insInfoAuto,
   incidencias: L.incidencias,
   plantInfografia: L.plantInfografia,
   plantBanner: L.plantBanner,
@@ -830,9 +949,17 @@ const PREG_URLS = {
 /* =========================================================
    A partir de aquí no hace falta editar.
    ========================================================= */
+/* Metodología activa: 2027 por defecto; ?m=2026 muestra la anterior */
+let METODO = document.documentElement.getAttribute('data-met') === '2026' ? '2026' : '2027';
+const etapasD = () => METODO === '2026' ? ETAPAS_DISENO_2026 : ETAPAS_DISENO_2027;
+const entregablesD = () => METODO === '2026' ? ENTREGABLES_DISENO_2026 : ENTREGABLES_DISENO_2027;
+const deMet = x => !x || x === METODO;
+const usoDe = r => (r[3] && typeof r[3] === 'object') ? (r[3][METODO] || '') : r[3];
+const resumenDe = id => { const r = RESUMENES[id]; return r && typeof r === 'object' ? r[METODO] : r; };
+
 const PROCESO = [['inicio','Inicio',''],['ingreso','Ingreso','1'],['calidad-entrada','Calidad de entrada','2'],['cola','Cola y asignación','3'],
   ['diseno','Diseño','4a'],['video','Video','4b'],['cierre','Cierre','5'],['canvas','Cargue a Canvas','6'],['entrega','Entrega','7']];
-const CONSULTA = [['recursos','Biblioteca de recursos'],['lineamientos','Lineamientos'],['faq','Preguntas frecuentes']];
+const CONSULTA = [['cambios','Qué cambió en 2027'],['recursos','Biblioteca de recursos'],['lineamientos','Lineamientos'],['faq','Preguntas frecuentes']];
 const ORDEN = [...PROCESO.map(p=>p[0]), ...CONSULTA.map(c=>c[0])];
 const PASOS = [['ingreso','1','Ingreso'],['calidad-entrada','2','Calidad'],['cola','3','Cola'],['diseno','4','Producción'],['cierre','5','Cierre'],['canvas','6','Canvas'],['entrega','7','Entrega']];
 
@@ -846,9 +973,11 @@ const ext = (txt,url,cls='') => `<a class="${cls}" href="${esc(url)}" target="_b
 /* Navegación lateral */
 $('navProceso').innerHTML = PROCESO.map(([id,t,n]) => `<li><a href="#${id}" data-v="${id}"><span class="n">${n}</span>${esc(t)}</a></li>`).join('');
 $('navConsulta').innerHTML = CONSULTA.map(([id,t]) => `<li><a href="#${id}" data-v="${id}"><span class="n"></span>${esc(t)}</a></li>`).join('');
-$('quick').innerHTML = ACCESOS.map(([t,u]) => ext(t,u)).join('');
+function pintarAccesos(){ $('quick').innerHTML = ACCESOS.filter(a => deMet(a[2])).map(([t,u]) => ext(t,u)).join(''); }
+pintarAccesos();
 $('heroLinks').innerHTML = `<a class="btn solid" href="${L.dashboard}" target="_blank" rel="noopener">Abrir el dashboard${EXT}</a><a class="btn" href="${L.driveRaiz}" target="_blank" rel="noopener">Abrir el Drive${EXT}</a>`;
-$('lnkProceso').href = L.insProceso;
+$('lnkProceso').href = L.insProceso; $('lnkH2').href = L.insH2; $('lnkInfoAuto').href = L.insInfoAuto;
+if (VIGENTE_DESDE) { const v = $('vigenteDesde'); v.textContent = VIGENTE_DESDE; v.className = 'note'; v.hidden = false; }
 
 /* Escuchar el resumen (voz del navegador) */
 const ICON_ON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -867,7 +996,7 @@ function hablar(b){
   if (hablando === b) { pararVoz(); return; }
   pararVoz();
   const mio = ++turno; hablando = b; pintarEscuchar(b, true);
-  const partes = RESUMENES[b.dataset.res].match(/[^.!?]+[.!?]*/g) || [RESUMENES[b.dataset.res]];
+  const texto = resumenDe(b.dataset.res); const partes = texto.match(/[^.!?]+[.!?]*/g) || [texto];
   partes.forEach((p, k) => {
     const u = new SpeechSynthesisUtterance(p.trim());
     u.lang = voz ? voz.lang : 'es-CO'; if (voz) u.voice = voz; u.rate = 1;
@@ -900,7 +1029,7 @@ document.querySelectorAll('section.view').forEach(sec => {
       .map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
     sec.querySelector('.lead').after(dl);
   }
-  if (RESUMENES[id] && window.speechSynthesis) {
+  if (resumenDe(id) && window.speechSynthesis) {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'listen'; b.dataset.res = id;
     b.setAttribute('aria-pressed','false'); pintarEscuchar(b, false);
     (sec.querySelector('.lead') || h2).after(b);
@@ -934,9 +1063,13 @@ function etapaHTML(e, i, tipo){
       ${e.links && e.links.length ? `<div class="links">${e.links.map(([t,u])=>ext(t,u)).join('')}</div>` : ''}
     </div></details>`;
 }
-$('stagesD').innerHTML = ETAPAS_DISENO.map((e,i)=>etapaHTML(e,i,'d')).join('');
+function pintarDiseno(){
+  $('stagesD').innerHTML = etapasD().map((e,i)=>etapaHTML(e,i,'d')).join('');
+  $('entregablesD').innerHTML = entregablesD().map(([a,b])=>`<tr><td data-label="Entregable">${esc(a)}</td><td data-label="Cantidad">${esc(b)}</td></tr>`).join('');
+  const t = document.querySelector('[data-toggle="stagesD"]'); if (t) t.textContent = 'Abrir todas';
+}
+pintarDiseno();
 $('stagesV').innerHTML = ETAPAS_VIDEO.map((e,i)=>etapaHTML(e,i,'v')).join('');
-$('entregablesD').innerHTML = ENTREGABLES_DISENO.map(([a,b])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('');
 document.querySelectorAll('[data-toggle]').forEach(btn => {
   const box = $(btn.dataset.toggle);
   const sync = () => { const all = [...box.querySelectorAll('details')].every(d=>d.open); btn.textContent = all ? 'Cerrar todas' : 'Abrir todas'; };
@@ -963,15 +1096,15 @@ function pintarBiblioteca(){
   const q = norm($('libq').value.trim());
   let total = 0;
   const html = Object.keys(FRENTES).filter(k => frente==='todos' || k===frente).map(k => {
-    const filas = RECURSOS.filter(r => r[1]===k && (!q || norm(r.join(' ')).includes(q)));
+    const filas = RECURSOS.filter(r => r[1]===k && deMet(r[5]) && (!q || norm([r[0],r[2],usoDe(r)].join(' ')).includes(q)));
     total += filas.length;
     if (!filas.length) return '';
     return `<div class="libgroup"><h3><i style="background:${COLOR[k]}"></i>${esc(FRENTES[k])}</h3><div class="reshead" aria-hidden="true"><span>Recurso</span><span>Tipo</span><span>Se usa en</span></div><ul class="reslist">${
-      filas.map(r => `<li id="rec-${RECURSOS.indexOf(r)}">${ext(r[0],r[4])}<span class="tipo">${esc(r[2])}</span><span class="uso">${r[3]==='—'?'':esc(r[3])}</span></li>`).join('')
+      filas.map(r => `<li id="rec-${RECURSOS.indexOf(r)}"><span>${ext(r[0],r[4])}${r[5]==='2027'?'<span class="tagmet">Nuevo 2027</span>':''}</span><span class="tipo">${esc(r[2])}</span><span class="uso">${usoDe(r)==='—'?'':esc(usoDe(r))}</span></li>`).join('')
     }</ul></div>`;
   }).join('');
   $('lib').innerHTML = html || '<p class="empty">Ningún recurso coincide. Prueba con otra palabra o elige «Todos».</p>';
-  $('libcount').textContent = `${total} de ${RECURSOS.length} recursos`;
+  $('libcount').textContent = `${total} de ${RECURSOS.filter(r => deMet(r[5])).length} recursos de la metodología ${METODO}`;
 }
 $('chips').addEventListener('click', ev => {
   const b = ev.target.closest('.chip'); if(!b) return;
@@ -1005,14 +1138,21 @@ function mostrar(){
   cerrarMenu();
 }
 window.addEventListener('hashchange', mostrar);
+/* Al cargar, el navegador salta al ancla de la página; si es una página completa, volver arriba */
+window.addEventListener('load', () => { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (!el || el.matches('section.view')) [0,50,150].forEach(t => setTimeout(() => window.scrollTo(0,0), t)); });
 
 /* Buscador general */
 const INDICE = [];
-views.forEach(s => INDICE.push({t:s.dataset.titulo, ctx:'Página', txt:norm(s.textContent), el:s.id}));
-ETAPAS_DISENO.forEach((e,i)=>INDICE.push({t:`Etapa ${i+1}: ${e.t}`, ctx:'Diseño', txt:norm(JSON.stringify(e)), el:'diseno-'+(i+1)}));
-ETAPAS_VIDEO.forEach((e,i)=>INDICE.push({t:e.t, ctx:'Video', txt:norm(JSON.stringify(e)), el:'video-'+(i+1)}));
-RECURSOS.forEach(r=>INDICE.push({t:r[0], ctx:'Archivo de '+FRENTES[r[1]].toLowerCase()+', abre en Drive', txt:norm(r.slice(0,4).join(' ')), url:r[4]}));
-FAQ.forEach(([q,a],i)=>INDICE.push({t:q, ctx:'Pregunta frecuente', txt:norm(q+' '+a), el:'faq-'+(i+1)}));
+const textoVisible = el => { const c = el.cloneNode(true); c.querySelectorAll('[data-solo]').forEach(x => { if (x.dataset.solo !== METODO) x.remove(); }); return c.textContent; };
+function construirIndice(){
+  INDICE.length = 0;
+  views.forEach(s => INDICE.push({t:s.dataset.titulo, ctx:'Página', txt:norm(textoVisible(s)), el:s.id}));
+  etapasD().forEach((e,i)=>INDICE.push({t:`Etapa ${i+1}: ${e.t}`, ctx:'Diseño ' + METODO, txt:norm(JSON.stringify(e)), el:'diseno-'+(i+1)}));
+  ETAPAS_VIDEO.forEach((e,i)=>INDICE.push({t:e.t, ctx:'Video', txt:norm(JSON.stringify(e)), el:'video-'+(i+1)}));
+  RECURSOS.filter(r => deMet(r[5])).forEach(r=>INDICE.push({t:r[0], ctx:'Archivo de '+FRENTES[r[1]].toLowerCase()+', abre en Drive', txt:norm([r[0],r[2],usoDe(r)].join(' ')), url:r[4]}));
+  FAQ.forEach(([q,a],i)=>INDICE.push({t:q, ctx:'Pregunta frecuente', txt:norm(q+' '+a), el:'faq-'+(i+1)}));
+}
+construirIndice();
 const qIn = $('q'), res = $('results');
 qIn.addEventListener('input', () => {
   const words = norm(qIn.value.trim()).split(/\s+/).filter(Boolean);
@@ -1039,15 +1179,16 @@ document.addEventListener('keydown', ev => {
 const askFab = $('askFab'), askPanel = $('askPanel'), askBody = $('askBody'), askIn = $('askIn');
 const STOP = new Set('el la los las lo le les de del al en y o u a que un una unos unas por para con mi mis me se es son como donde cual cuales cuando quien hago hacer hay su sus si no esta este esto eso estan tengo tiene puedo debo ya muy mas pero sobre entre cuanto cuantos cuanta cuantas mide algo alguien ahora'.split(' '));
 const tokens = s => norm(s).replace(/[^a-z0-9ñ ]/g,' ').split(/\s+/).filter(w => w.length > 2 && !STOP.has(w));
-const CATS = [...new Set(PREGUNTAS.map(p => p.cat))];
+const PREG = () => PREGUNTAS.map((p,i) => [p,i]).filter(([p]) => deMet(p.met));
 function inicioAsk(){
+  const CATS = [...new Set(PREG().map(([p]) => p.cat))];
   askBody.innerHTML = CATS.map(c => `<div class="ask-cat"><h3>${esc(c)}</h3><div class="ask-chips">${
-    PREGUNTAS.map((p,i) => p.cat === c ? `<button class="ask-chip" type="button" data-p="${i}">${esc(p.q)}</button>` : '').join('')}</div></div>`).join('');
+    PREG().map(([p,i]) => p.cat === c ? `<button class="ask-chip" type="button" data-p="${i}">${esc(p.q)}</button>` : '').join('')}</div></div>`).join('');
   askBody.scrollTop = 0;
 }
 function responder(i, extra){
   const p = PREGUNTAS[i];
-  const relacionadas = (extra && extra.length ? extra : PREGUNTAS.map((x,k)=>k).filter(k => k!==i && PREGUNTAS[k].cat===p.cat)).slice(0,3);
+  const relacionadas = (extra && extra.length ? extra : PREG().map(([x,k])=>k).filter(k => k!==i && PREGUNTAS[k].cat===p.cat)).slice(0,3);
   const ir = p.ir ? `<a class="main" href="#${p.ir}" data-cerrar>Ver en el portal: ${esc(TITULO_DE(p.ir))}</a>` : '';
   const url = p.url && PREG_URLS[p.url[1]] ? `<a href="${esc(PREG_URLS[p.url[1]])}" target="_blank" rel="noopener">${esc(p.url[0])}${EXT}</a>` : '';
   askBody.innerHTML = `<button class="ask-back" type="button" data-volver>Todas las preguntas</button>
@@ -1065,7 +1206,7 @@ function TITULO_DE(id){
 function preguntar(texto){
   const ts = tokens(texto);
   if (!ts.length) { inicioAsk(); return; }
-  const puntaje = PREGUNTAS.map((p,i) => {
+  const puntaje = PREG().map(([p,i]) => {
     const fuerte = norm(p.q + ' ' + p.kw), debil = norm(p.a);
     let s = 0; ts.forEach(t => { const r = t.length > 5 ? t.slice(0,5) : t; if (fuerte.includes(r)) s += 3; else if (debil.includes(r)) s += 1; });
     return {i, s};
@@ -1091,6 +1232,21 @@ askBody.addEventListener('click', ev => {
   if (a) { if (a.getAttribute('href') === location.hash) { ev.preventDefault(); mostrar(); } if (innerWidth <= 600) cerrarAsk(); }
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape' && !askPanel.hidden) { ev.stopImmediatePropagation(); cerrarAsk(); } }, true);
+
+/* Selector de metodología */
+function pintarSelector(){ document.querySelectorAll('.metbar [data-met]').forEach(b => b.setAttribute('aria-pressed', b.dataset.met === METODO)); }
+function aplicarMetodo(m){
+  if (m === METODO) return;
+  METODO = m; pararVoz();
+  document.documentElement.setAttribute('data-met', m);
+  const u = new URL(location.href); if (m === '2026') u.searchParams.set('m','2026'); else u.searchParams.delete('m');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+  pintarSelector(); pintarAccesos(); pintarDiseno(); pintarBiblioteca(); construirIndice();
+  if (!askPanel.hidden) inicioAsk();
+  const h = location.hash.slice(1); if (/^diseno-/.test(h) && !document.getElementById(h)) location.hash = 'diseno';
+}
+document.querySelector('.metbar').addEventListener('click', ev => { const b = ev.target.closest('[data-met]'); if (b) aplicarMetodo(b.dataset.met); });
+pintarSelector();
 
 /* Modo claro / oscuro */
 const temaActual = () => document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';

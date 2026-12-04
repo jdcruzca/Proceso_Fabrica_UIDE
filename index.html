@@ -628,6 +628,8 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
   <div id="tipsChat" class="tips"></div>
   <h3>Para no cometer errores</h3>
   <div id="tipsErrores" class="tips"></div>
+  <h3>Atajos y organización</h3>
+  <div id="tipsAtajos" class="tips"></div>
 </section>
 
 <section id="faq" class="view" data-titulo="Preguntas frecuentes">
@@ -971,6 +973,16 @@ const PREGUNTAS = [
   {cat:'Tips', g:'errores', q:"¿Cuándo subo los archivos a Drive?", a:"Apenas apruebes cada entregable, no al final. Si se daña tu equipo no pierdes nada, el resto del equipo ve el avance y el cierre se revisa más rápido.", ir:'tips', kw:"tip tips subir drive cuando final guardar perder"},
   {cat:'Tips', g:'errores', q:"¿Cuándo inicio el timer?", a:"Antes de empezar la tarea, y lo pausas cuando paras. Un timer olvidado o encendido en paralelo daña las cifras de todo el equipo; si te pasa, avisa a coordinación.", ir:'cola', kw:"tip tips timer iniciar empezar pausar olvidar"},
   {cat:'Tips', g:'errores', q:"Corregí lo mismo varias veces, ¿qué hago?", a:"Avísale a coordinación con un ejemplo. Cuando un error se repite, se ajustan las instrucciones de la skill para que deje de pasar.", ir:'tips', kw:"tip tips repite repetido error mismo varias veces skill mejorar"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo veo dos ventanas a la vez?", a:"Divide la pantalla: en Windows, Windows + flecha izquierda o derecha; en Mac, deja el puntero sobre el botón verde de la ventana. Por ejemplo, el Documento de Clase a un lado y ChatGPT al otro: comparas sin cambiar de ventana.", ir:'tips', kw:"tip tips atajo atajos pantalla dividir dividida dos ventanas lado split"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo cambio rápido de programa?", a:"Con Alt + Tab en Windows (Cmd + Tab en Mac). Mantén Alt y pulsa Tab varias veces para elegir la ventana.", ir:'tips', kw:"tip tips atajo atajos alt tab cambiar programa ventana rapido"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo cambio rápido de pestaña?", a:"Ctrl + Tab pasa a la siguiente pestaña y Ctrl + 1 a 8 salta a una pestaña por su posición (Cmd en Mac). Ctrl + W cierra la pestaña y Ctrl + Shift + T reabre la que cerraste por error.", ir:'tips', kw:"tip tips atajo atajos pestaña pestañas cambiar cerrar reabrir ctrl tab navegador"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo ordeno las pestañas de una materia?", a:"Crea un grupo de pestañas: clic derecho en una pestaña, elige Agregar pestaña a grupo nuevo y ponle el código de la materia. Deja ahí el dashboard, la carpeta, ChatGPT y Canvas. El grupo se puede contraer y no se mezcla con lo demás.", ir:'tips', kw:"tip tips atajo atajos grupo grupos pestañas ordenar organizar navegador chrome"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo tengo a mano los enlaces de todos los días?", a:"Ponlos en la barra de favoritos: el dashboard, este portal, la carpeta de la materia y las skills. Ctrl + Shift + B la muestra u oculta (Cmd + Shift + B en Mac).", ir:'tips', kw:"tip tips atajo atajos favoritos marcadores barra enlaces links"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo pego varias cosas sin volver a copiarlas?", a:"Activa el historial del portapapeles con Windows + V: guarda lo último que copiaste y eliges qué pegar. Sirve para la ficha de la materia: copias una vez los nombres y los pegas cuando los necesites.", ir:'tips', kw:"tip tips atajo atajos portapapeles historial copiar pegar windows v"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo pego texto sin el formato de otro documento?", a:"Con Ctrl + Shift + V (en Mac, Cmd + Option + Shift + V). Pega solo el texto, sin fuentes ni colores ajenos. Úsalo al pasar textos a la Estructura Canvas o a ChatGPT.", ir:'tips', kw:"tip tips atajo atajos pegar sin formato formato texto plano estructura"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo hago una captura rápida?", a:"Windows + Shift + S en Windows y Cmd + Shift + 4 en Mac: seleccionas el área y queda copiada. Pégala directo en ChatGPT con Ctrl + V para pedir una corrección.", ir:'tips', kw:"tip tips atajo atajos captura pantallazo recorte imagen screenshot"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo encuentro algo en un documento largo?", a:"Ctrl + F busca una palabra en el documento o en la página (Cmd + F en Mac). En Word y Google Docs, Ctrl + H busca y reemplaza en todo el documento.", ir:'tips', kw:"tip tips atajo atajos buscar encontrar reemplazar documento largo ctrl f"},
+  {cat:'Tips', g:'atajos', q:"¿Cómo separo producción de lo demás?", a:"Usa escritorios virtuales: Windows + Ctrl + D crea uno nuevo y Windows + Ctrl + flecha cambia entre ellos (en Mac, Control + flecha). Por ejemplo, uno para producir y otro para Teams y correo.", ir:'tips', kw:"tip tips atajo atajos escritorio escritorios virtuales separar teams correo"},
   {met:'2026', cat:'Diseño', q:'¿Cuáles son los entregables de diseño?', a:'Por asignatura: 3 estructuras Canvas, un guion y un Genially por tema, 3 documentos de enlaces, un HTML por tema con sus prompts, 5 imágenes por HTML, 3 infografías y el banner.', ir:'diseno', kw:'entregables entregas recursos cantidad'},
   {met:'2026', cat:'Diseño', q:'¿Qué skill uso en cada etapa?', a:'Etapa 4: Guiones Geniallys. Etapa 6: HTML para Canvas. Etapa 7: Guiones Infografías. Etapa 8: Image Batch Generator. La etapa 2 (Estructuras Canvas) se hace a mano, sin skill.', ir:'diseno', kw:'skill skills herramienta etapa cual'},
   {met:'2026', cat:'Diseño', q:'¿Cómo armo los documentos de links de Genially?', a:'Publica cada Genially, copia su enlace o código de inserción (iframe) y pégalo en el documento de links de su clase, indicando el tema. Guarda los 3 documentos en la carpeta de Geniallys en Drive y descárgalos a tu carpeta Asignatura.', ir:'diseno-5', kw:'links enlaces genially iframe insercion publicar documento'},
@@ -1156,7 +1168,7 @@ document.querySelectorAll('a[data-rec]').forEach(a => {
 
 /* Preguntas frecuentes */
 const tipHTML = g => PREGUNTAS.filter(p => p.cat === 'Tips' && p.g === g).map(p => `<div class="tip"><h4>${esc(p.q)}</h4><p>${escP(p.a)}</p></div>`).join('');
-$('tipsChat').innerHTML = tipHTML('chat'); $('tipsErrores').innerHTML = tipHTML('errores');
+$('tipsChat').innerHTML = tipHTML('chat'); $('tipsErrores').innerHTML = tipHTML('errores'); $('tipsAtajos').innerHTML = tipHTML('atajos');
 $('faqList').innerHTML = FAQ.map(([q,a],i)=>`<details class="faq" id="faq-${i+1}"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
 /* Biblioteca */
@@ -1299,7 +1311,7 @@ function cerrarAsk(){ askPanel.hidden = true; $('fabs').hidden = false; askFab.s
 const tipsPanel = $('tipsPanel'), tipsFab = $('tipsFab');
 function pintarTips(){
   const grupo = (g, t) => `<div class="ask-cat"><h3>${t}</h3><div class="tips-list">${PREGUNTAS.filter(p => p.cat === 'Tips' && p.g === g).map(p => `<details><summary>${esc(p.q)}</summary><p>${escP(p.a)}</p></details>`).join('')}</div></div>`;
-  $('tipsBody').innerHTML = grupo('chat','Con ChatGPT y las skills') + grupo('errores','Para no cometer errores');
+  $('tipsBody').innerHTML = grupo('chat','Con ChatGPT y las skills') + grupo('errores','Para no cometer errores') + grupo('atajos','Atajos y organización');
 }
 function abrirTips(){ askPanel.hidden = true; pintarTips(); tipsPanel.hidden = false; $('fabs').hidden = true; tipsFab.setAttribute('aria-expanded','true'); $('tipsClose').focus(); }
 function cerrarTips(silencio){ if (tipsPanel.hidden) return; tipsPanel.hidden = true; $('fabs').hidden = false; tipsFab.setAttribute('aria-expanded','false'); if (!silencio) tipsFab.focus({preventScroll:true}); }

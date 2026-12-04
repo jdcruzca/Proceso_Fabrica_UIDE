@@ -463,7 +463,7 @@ footer{margin-top:56px;color:var(--muted);font-size:13.5px;max-width:var(--wide)
     <thead><tr><th>Regla</th><th>Qué hace</th></tr></thead>
     <tbody>
       <tr><td>Plazo automático</td><td>El plazo empieza cuando terminas tu materia anterior, aunque prendas el timer después. Si estabas libre, empieza cuando se te asigna. Diseño y video se miden por separado.</td></tr>
-      <tr><td>Siguiente reservada</td><td>Antes de que termines, el dashboard te reserva la próxima materia.</td></tr>
+      <tr><td>Siguiente reservada</td><td>Antes de que termines, el dashboard te reserva la próxima materia. Mientras no la empieces, puede pasar a otra persona si llega algo más urgente.</td></tr>
       <tr><td>Vencida</td><td>Pasó el tope de fábrica sin completarse y va primero en la cola.</td></tr>
       <tr><td>Reparto en video</td><td>Las materias se reparten entre los editores por urgencia. Si un editor se pausa, lo no empezado pasa a los demás.</td></tr>
     </tbody>
@@ -992,7 +992,7 @@ const PREGUNTAS = [
   {cat:'Video', q:'¿Cómo debe grabar el profesor su video?', a:'Con el celular en horizontal a la altura de los ojos, luz natural, lugar silencioso y plano medio. Saluda, dice su nombre, quién es y su experiencia.', ir:'video-4', kw:'profesor docente grabar video grabacion'},
   {cat:'Dashboard y timers', q:'¿Puedo tener dos timers abiertos?', a:'No. Usa un timer a la vez: dos en paralelo cuentan el mismo tiempo dos veces.', ir:'cola', kw:'timer timers dos paralelo'},
   {cat:'Dashboard y timers', q:'Activé un timer por error, ¿qué hago?', a:'Detenlo y avisa a coordinación con la materia, la tarea y la hora, para eliminarlo.', ir:'cola', kw:'timer error equivocado borrar eliminar'},
-  {cat:'Dashboard y timers', q:'¿Me pueden quitar una materia si no prendo el timer?', a:'No. La regla «Sin movimiento», que pasaba la materia a otra persona, se apagó el 5 de noviembre. Igual, el plazo corre aunque no prendas el timer.', ir:'cola', kw:'sin movimiento reasigna quitar pasa otra persona'},
+  {cat:'Dashboard y timers', q:'¿Me pueden quitar una materia si no prendo el timer?', a:'No. La materia que ya empezaste es tuya hasta terminarla: la regla «Sin movimiento», que la pasaba a otra persona, se apagó el 5 de noviembre de 2026. Solo una materia reservada que aún no empiezas puede pasar a otra persona si llega algo más urgente. Igual, el plazo corre aunque no prendas el timer.', ir:'cola', kw:'sin movimiento reasigna quitar pasa otra persona prendo timer reservada'},
   {cat:'Dashboard y timers', q:'¿Qué es una materia Vencida?', a:'Una materia que pasó su tope de fábrica (lanzamiento menos 10 días hábiles) sin completarse. Va primero en la cola.', ir:'ingreso', kw:'vencida tope fecha'},
   {cat:'Cierre y entrega', q:'¿Por qué mi materia está en 99 %?', a:'Le falta el cierre: el banner (timer «Creación de banner») o algún punto de las pestañas «Cierre Diseño» o «Cierre Video».', ir:'cierre', kw:'99 falta cierre porcentaje'},
   {cat:'Cierre y entrega', q:'¿Qué revisa el cierre?', a:'Cierre Diseño: el banner (con su timer) y 5 puntos: imágenes completas, Genially de la materia y la semana, banner con nombres vigentes, nombres sin errores y HTML completo. Cierre Video, 4 puntos: título de la materia y de cada clase en el guion y la primera escena, Genially de RDA igual a la matriz y códigos embed que funcionan, sin logo de Synthesia.', ir:'cierre', kw:'cierre revision puntos diseño video'},
